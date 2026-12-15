@@ -1308,6 +1308,14 @@ html.js .stack-help { display: block; }
   transition: bottom .5s var(--ease-out);
 }
 .pick-bar[hidden] { display: none; }
+/* Орієнтовна сума — окремою плашкою над кнопкою, не перекриває її */
+.pick-sum {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 20px); margin: 0; padding: 5px 12px; border-radius: 14px;
+  background: var(--paper); border: 1px solid rgba(42, 26, 18, .14); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .45);
+  font: 600 .8rem/1.3 var(--f-ui); color: var(--ink); text-align: center; pointer-events: none;
+}
+.pick-sum[hidden] { display: none; }
 .pick-go { white-space: nowrap; }
 .pick-go .ico { width: 18px; height: 18px; }
 .pick-clear {
@@ -1316,8 +1324,8 @@ html.js .stack-help { display: block; }
 }
 .pick-clear:hover { opacity: 1; }
 .dock.is-away ~ .pick-bar { bottom: calc(14px + env(safe-area-inset-bottom)); }
-body.has-picks .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
-@media (min-width: 900px) { .pick-bar { bottom: 24px; } body.has-picks .toast { bottom: 100px; } }
+body.has-picks .toast { bottom: calc(196px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { .pick-bar { bottom: 24px; } body.has-picks .toast { bottom: 140px; } }
 
 /* =====================================================================
    ВУЗЬКІ ЕКРАНИ, ПЕРЕНОСИ, ДРІБНІ ВИПРАВЛЕННЯ

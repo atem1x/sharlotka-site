@@ -100,7 +100,9 @@
     function reg(scope, cid, it, k, uk, ru, banq) {
       var key = scope + ':' + cid + ':' + k;
       it._pk = key;
-      PICK[key] = { uk: uk, ru: ru, banq: banq };
+      /* Ціна для орієнтовної суми: лише одне число без «за 100 г»; інакше — «ціну уточнимо» */
+      var p = (typeof it.price === 'number' && isFinite(it.price) && !it.per) ? it.price : null;
+      PICK[key] = { uk: uk, ru: ru, banq: banq, price: p, nop: p === null ? (it.per ? 'weight' : 'dessert') : '' };
     }
     if (M && Array.isArray(M.categories)) M.categories.forEach(function (c) {
       if (!c || !Array.isArray(c.items)) return;
@@ -1400,13 +1402,30 @@
   function initPicks() {
     var bar = $('#pick-bar');
     if (!bar) return;
-    var go = $('.pick-go', bar), lbl = $('.pick-go-label', bar), clr = $('.pick-clear', bar);
+    var go = $('.pick-go', bar), lbl = $('.pick-go-label', bar), clr = $('.pick-clear', bar), sumEl = $('.pick-sum', bar);
+    function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
+    /* Орієнтовна сума за вибраними стравами з ціною + приписка про страви без точної ціни */
+    function sumText(list) {
+      var sum = 0, has = false, nop = {};
+      list.forEach(function (k) {
+        var P = PICK[k];
+        if (P.price !== null) { sum += P.price * QTY[k]; has = true; }
+        else nop[P.nop] = true;
+      });
+      var note = nop.dessert && nop.weight ? 'pick.noteBoth' : nop.dessert ? 'pick.noteDessert' : nop.weight ? 'pick.noteWeight' : '';
+      if (!has && !note) return '';
+      if (!has) { var s = t(note).replace(/^\+\s*/, ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+      var cur = pick((window.MENU_DATA || {}).currency) || 'грн';
+      return fill(t('pick.sum'), { sum: money(sum), cur: cur }) + (note ? ' ' + t(note) : '');
+    }
     function chosen() { return picks.filter(function (k) { return PICK[k] && QTY[k] > 0; }); }
     function save() { lsSet(PICK_KEY, JSON.stringify(picks.map(function (k) { return [k, QTY[k] || 1]; }))); }
     function message(list) {
       var banq = list.some(function (k) { return PICK[k].banq; });
       var lines = banq ? [t('wa.banq'), t('wa.listHead')] : [t('wa.list')];
       list.forEach(function (k) { lines.push('— ' + (PICK[k][lang] || PICK[k].uk) + ' × ' + QTY[k]); });
+      var st = sumText(list);
+      if (st) lines.push('', st);
       return lines.join('\n');
     }
     function setQty(key, n) {
@@ -1433,6 +1452,7 @@
       if (!list.length) return;
       var total = list.reduce(function (s, k) { return s + QTY[k]; }, 0);
       if (lbl) lbl.textContent = fill(t('pick.go'), { n: total });
+      if (sumEl) { var st = sumText(list); sumEl.textContent = st; sumEl.hidden = !st; }
       if (go) go.setAttribute('href', waLink(message(list)));
     }
     /* Ціль дотику на телефоні буває іконкою (svg/use) або текстом — шукаємо кнопку вгору по дереву самі */
