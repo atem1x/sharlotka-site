@@ -69,8 +69,51 @@
     var num = String((CFG.messengers && CFG.messengers.whatsapp) || PHONE.tel || '').replace(/\D/g, '');
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
   }
-  function waIcon(text, label) {
-    return '<a class="mc-wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + icon('i-wa') + '</a>';
+  /* Вибір кількох страв → одне повідомлення в WhatsApp.
+     PICK: ключ → назви для повідомлення {uk, ru, banq}; ключ не залежить від мови. */
+  var PICK_KEY = 'sh-picks';
+  var PICK = {};
+  var picks = (function () {
+    try { var a = JSON.parse(lsGet(PICK_KEY) || '[]'); return Array.isArray(a) ? a.filter(function (k) { return typeof k === 'string'; }) : []; } catch (e) { return []; }
+  })();
+  function withGroup(g, n) { return (g && /^(з|зі|із|с|со)\s/i.test(n)) ? g + ' ' + n.charAt(0).toLowerCase() + n.slice(1) : n; }
+  function buildPicks() {
+    var M = window.MENU_DATA, B = window.BANQUET_MENU;
+    function reg(scope, cid, it, uk, ru, banq) {
+      var key = scope + ':' + cid + ':' + uk;
+      it._pk = key;
+      PICK[key] = { uk: uk, ru: ru, banq: banq };
+    }
+    if (M && Array.isArray(M.categories)) M.categories.forEach(function (c) {
+      if (!c || !Array.isArray(c.items)) return;
+      var count = {};
+      c.items.forEach(function (it) { if (it && it.name && !it.pickName) count[it.name.uk] = (count[it.name.uk] || 0) + 1; });
+      c.items.forEach(function (it) {
+        if (!it || !it.name || it.group) return;
+        var uk = typo(it.name.uk || ''), ru = typo(it.name.ru || it.name.uk || '');
+        if (it.pickName) { uk = typo(it.pickName.uk); ru = typo(it.pickName.ru || it.pickName.uk); }
+        else if (count[it.name.uk] > 1 && it.weight) { uk += ' (' + it.weight + ')'; ru += ' (' + it.weight + ')'; }
+        reg('m', c.id, it, uk, ru, false);
+      });
+    });
+    if (B && Array.isArray(B.categories)) B.categories.forEach(function (c) {
+      if (!c || !Array.isArray(c.items)) return;
+      var g = null;
+      c.items.forEach(function (it) {
+        if (!it) return;
+        if (it.group) { g = it.group; return; }
+        if (!it.name) return;
+        var uk = withGroup(g ? typo(g.uk || '') : '', typo(it.name.uk || ''));
+        var ru = withGroup(g ? typo(g.ru || g.uk || '') : '', typo(it.name.ru || it.name.uk || ''));
+        reg('b', c.id, it, uk, ru, true);
+      });
+    });
+  }
+  function pickBtn(it) {
+    var key = it && it._pk;
+    if (!key || !PICK[key]) return '';
+    var label = fill(t('pick.label'), { name: PICK[key][lang] || PICK[key].uk });
+    return '<button type="button" class="mc-pick" data-pick="' + esc(key) + '" aria-pressed="' + (picks.indexOf(key) >= 0) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + icon('i-check') + '</button>';
   }
   function icon(id) { return '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function hash(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h >>> 0); }
@@ -437,7 +480,7 @@
     return out + (open ? '</mark>' : '');
   }
 
-  function itemHtml(it, sp, cur, words, noWa) {
+  function itemHtml(it, sp, cur, words) {
     var badges = '';
     if (hasTag(it, 'praised')) badges += '<span class="badge badge--praised">' + icon('i-heart') + esc(t('badge.praised')) + '</span>';
     if (hasTag(it, 'veg')) badges += '<span class="badge badge--veg">' + icon('i-leaf') + esc(t('badge.veg')) + '</span>';
@@ -464,12 +507,11 @@
     var price = noPrice
       ? (amount ? '<span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">' + esc(amount) + '</span>' : '')
       : (sp ? '<span class="mc-dots" aria-hidden="true"></span>' + priceHtml(it.price, cur, it.per) : '');
-    var wa = noWa ? '' : waIcon(fill(t('wa.item'), { name: name }), fill(t('wa.itemLabel'), { name: name }));
-    return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + wa + '</span>' + sub + meta + '</li>';
+    return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + pickBtn(it) + '</span>' + sub + meta + '</li>';
   }
 
   /* Підзаголовки всередині розділу: { group: {uk, ru}, quote? } у списку items. */
-  function panelBody(items, sp, cur, noWa) {
+  function panelBody(items, sp, cur) {
     var html = '', open = false;
     items.forEach(function (it) {
       if (!it) return;
@@ -481,7 +523,7 @@
       }
       if (!it.name) return;
       if (!open) { html += '<ul class="mc-items">'; open = true; }
-      html += itemHtml(it, sp, cur, null, noWa);
+      html += itemHtml(it, sp, cur, null);
     });
     return html + (open ? '</ul>' : '');
   }
@@ -522,7 +564,7 @@
         '</nav>';
       return '<div class="mc-panel" role="tabpanel" id="panel-' + c._sid + '" aria-labelledby="tab-' + c._sid + '" tabindex="0"' + (sel ? '' : ' hidden') + '>' +
         '<div class="mc-panel-head"><h3 class="mc-cat-title">' + esc(pick(c.title)) + '</h3>' + sub + quote + note + ask + '</div>' +
-        panelBody(c.items || [], sp, cur, c.id === 'drinks') + waCta(c) + pager + '</div>';
+        panelBody(c.items || [], sp, cur) + waCta(c) + pager + '</div>';
     }).join('');
 
     $$('.js-price-note').forEach(function (el) { el.textContent = priceNote(); });
@@ -578,7 +620,7 @@
       if (!items.length) return;
       n += items.length;
       html += '<section class="mc-group" aria-labelledby="mg-' + c._sid + '"><h3 class="mc-group-title" id="mg-' + c._sid + '">' + hl(pick(c.title), words) + '</h3>' +
-        '<ul class="mc-items">' + items.map(function (it) { return itemHtml(it, sp, cur, words, c.id === 'drinks'); }).join('') + '</ul></section>';
+        '<ul class="mc-items">' + items.map(function (it) { return itemHtml(it, sp, cur, words); }).join('') + '</ul></section>';
     });
     if (!n) {
       html = '<div class="mc-empty"><p class="mc-empty-text">' + esc(t('menu.empty')) + '</p><div class="mc-empty-actions">' +
@@ -1321,6 +1363,43 @@
    * Нічого нікуди не надсилає: текст можна скопіювати, продиктувати або вставити в месенджер.
    * ===================================================================== */
   /* ---------- Банкетне меню (#banquet-menu): дані з BANQUET_MENU у menu-data.js ---------- */
+  /* Плаваюча кнопка «Обговорити в WhatsApp (N)» для відмічених страв */
+  function initPicks() {
+    var bar = $('#pick-bar');
+    if (!bar) return;
+    var go = $('.pick-go', bar), lbl = $('.pick-go-label', bar), clr = $('.pick-clear', bar);
+    function chosen() { return picks.filter(function (k) { return PICK[k]; }); }
+    function save() { lsSet(PICK_KEY, JSON.stringify(picks)); }
+    function message(list) {
+      var banq = list.some(function (k) { return PICK[k].banq; });
+      var lines = banq ? [t('wa.banq'), t('wa.listHead')] : [t('wa.list')];
+      list.forEach(function (k) { lines.push('— ' + (PICK[k][lang] || PICK[k].uk)); });
+      return lines.join('\n');
+    }
+    function sync() {
+      $$('.mc-pick').forEach(function (b) { b.setAttribute('aria-pressed', String(picks.indexOf(b.getAttribute('data-pick')) >= 0)); });
+    }
+    function update() {
+      var list = chosen();
+      bar.hidden = !list.length;
+      doc.body.classList.toggle('has-picks', list.length > 0);
+      if (!list.length) return;
+      if (lbl) lbl.textContent = fill(t('pick.go'), { n: list.length });
+      if (go) go.setAttribute('href', waLink(message(list)));
+    }
+    doc.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.mc-pick');
+      if (!b) return;
+      e.preventDefault();
+      var key = b.getAttribute('data-pick'), i = picks.indexOf(key);
+      if (i >= 0) picks.splice(i, 1); else picks.push(key);
+      save(); sync(); update();
+    });
+    if (clr) clr.addEventListener('click', function () { picks = []; save(); sync(); update(); });
+    onLang(update);
+    update();
+  }
+
   function initBanquet() {
     var wrap = $('#banquet-menu'), data = window.BANQUET_MENU;
     if (!wrap || !data || !Array.isArray(data.categories) || !data.categories.length) return;
@@ -1335,13 +1414,9 @@
     }
     function catHtml(c, i) {
       var cur = pick((window.MENU_DATA || {}).currency) || 'грн';
-      var grp = '';
       var rows = c.items.map(function (it) {
-        if (it.group) { grp = pick(it.group); return '<li class="banq-group"><span>' + esc(pick(it.group)) + '</span></li>'; }
-        var nm = pick(it.name);
-        /* «З капустою» у групі «Слойки» → «Слойки з капустою» */
-        var full = (grp && /^(з|зі|із|с|со)\s/i.test(nm)) ? grp + ' ' + nm.charAt(0).toLowerCase() + nm.slice(1) : nm;
-        var wa = waIcon(fill(t('wa.itemBanq'), { name: full }), fill(t('wa.itemLabel'), { name: full }));
+        if (it.group) return '<li class="banq-group"><span>' + esc(pick(it.group)) + '</span></li>';
+        var wa = pickBtn(it);
         var price = showPrices() ? priceHtml(it.price, cur) : '';
         var desc = it.desc ? '<span class="mc-desc">' + esc(pick(it.desc)) + '</span>' : '<span class="mc-desc"></span>';
         return '<li class="mc-item banq-item"><div class="mc-line"><span class="mc-name">' + esc(nb(pick(it.name))) + '</span>' +
@@ -1669,8 +1744,10 @@
   function boot() {
     safe(initConfig, 'config');
     safe(initLang, 'lang');
+    safe(buildPicks, 'pickdata');
     safe(initMenu, 'menu');
     safe(initBanquet, 'banquet');
+    safe(initPicks, 'picks');
     safe(initSearch, 'search');
     safe(initReveal, 'reveal');
     safe(initHeader, 'header');

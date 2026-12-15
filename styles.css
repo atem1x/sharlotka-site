@@ -823,16 +823,18 @@ html:not(.js) .js-copy { display: none; }
 .mc-per { margin-left: 5px; font: italic 400 .8rem/1 var(--f-body); color: var(--ink-3); letter-spacing: 0; }
 .mc-item:hover .mc-dots { border-bottom-color: rgba(42, 26, 18, .5); }
 
-/* Замовлення страви в WhatsApp: маленька кругла іконка в кінці рядка */
-.mc-wa {
-  flex: none; align-self: center; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: auto;
-  border: 1px solid rgba(47, 125, 82, .35); border-radius: 50%; color: #2f7d52; background: rgba(47, 125, 82, .06);
+/* Відмітка «Обрати» в кінці рядка страви */
+.mc-pick {
+  position: relative; flex: none; align-self: center; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: auto; padding: 0;
+  border: 1.5px solid rgba(42, 26, 18, .38); border-radius: 7px; background: rgba(255, 255, 255, .35); color: transparent; cursor: pointer;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.mc-wa .ico { width: 16px; height: 16px; }
-.mc-wa:hover { background: #2f7d52; border-color: #2f7d52; color: #fff; }
-.mc-wa:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
-.mc-dots + .mc-price + .mc-wa, .mc-dots + .mc-amount + .mc-wa { margin-left: 2px; }
+.mc-pick::after { content: ""; position: absolute; inset: -9px; }
+.mc-pick .ico { width: 16px; height: 16px; }
+.mc-pick:hover { border-color: var(--cherry); color: rgba(166, 30, 45, .35); }
+.mc-pick[aria-pressed="true"] { background: var(--cherry); border-color: var(--cherry); color: #fff; }
+.mc-pick:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
+.mc-dots + .mc-price + .mc-pick, .mc-dots + .mc-amount + .mc-pick { margin-left: 8px; }
 .mc-wa-cta { margin: 22px 0 4px; text-align: center; }
 .mc-wa-cta .btn .ico, .banq-wa .ico { color: #2f7d52; }
 .mc-wa-cta .btn:hover .ico, .banq-wa:hover .ico { color: inherit; }
@@ -1281,6 +1283,25 @@ html.js .stack-help { display: block; }
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (min-width: 900px) { .toast { bottom: 32px; } }
+
+/* Плаваюча кнопка для відмічених страв: на телефоні — над нижньою панеллю */
+.pick-bar {
+  position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 56; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; max-width: calc(100% - 20px); padding: 5px; border-radius: 999px;
+  background: var(--paper); border: 1px solid rgba(42, 26, 18, .14); box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .5);
+  transition: bottom .5s var(--ease-out);
+}
+.pick-bar[hidden] { display: none; }
+.pick-go { white-space: nowrap; }
+.pick-go .ico { width: 18px; height: 18px; }
+.pick-clear {
+  min-height: 44px; padding: 0 14px; border: 0; background: none; cursor: pointer; white-space: nowrap;
+  font: 600 .82rem/1 var(--f-ui); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; opacity: .75;
+}
+.pick-clear:hover { opacity: 1; }
+.dock.is-away ~ .pick-bar { bottom: calc(14px + env(safe-area-inset-bottom)); }
+body.has-picks .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { .pick-bar { bottom: 24px; } body.has-picks .toast { bottom: 100px; } }
 
 /* =====================================================================
    ВУЗЬКІ ЕКРАНИ, ПЕРЕНОСИ, ДРІБНІ ВИПРАВЛЕННЯ
