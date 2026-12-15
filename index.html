@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&amp;family=Marck+Script&amp;family=Montserrat:wght@500..700&amp;family=Playfair+Display:ital,wght@0,400;1,400..800&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/full/house-garden.jpg" imagesrcset="assets/img/thumb/house-garden.jpg 720w, assets/img/full/house-garden.jpg 1280w" imagesizes="(min-width: 1000px) 580px, 90vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261215h">
+<link rel="stylesheet" href="styles.css?v=20261215i">
 <script>
   /* Прогресивне покращення: стани «до анімації» вмикаються лише з JS.
      Страховки: якщо main.js не завантажився за 3 с або сторінка не малюється
@@ -106,10 +106,10 @@
 </script>
 <!-- Спершу власні скрипти (тексти, меню, налаштування, логіка), потім бібліотеки анімацій з CDN:
      так мова, меню й статус оживають, не чекаючи на сторонні сервери. -->
-<script src="i18n.js?v=20261215h" defer></script>
-<script src="menu-data.js?v=20261215h" defer></script>
-<script src="site-config.js?v=20261215h" defer></script>
-<script src="main.js?v=20261215h" defer></script>
+<script src="i18n.js?v=20261215i" defer></script>
+<script src="menu-data.js?v=20261215i" defer></script>
+<script src="site-config.js?v=20261215i" defer></script>
+<script src="main.js?v=20261215i" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
@@ -1285,7 +1285,7 @@
       <header class="bk-head">
         <p class="page-label" data-i18n="bk.kicker">Бронювання</p>
         <h3 class="bk-title" id="bk-title" data-i18n="bk.title">Записка Шарлотті Мойсеївні</h3>
-        <p class="bk-lead" data-i18n="bk.lead" hidden>Заповніть кілька рядків — і я складу записку: з нею легко домовитися про столик по телефону.</p>
+        <p class="bk-lead" data-i18n="bk.lead" hidden>Столик бронюємо лише за телефоном. Заповніть кілька рядків — я складу записку-підказку, з якою зручно подзвонити.</p>
       </header>
       <p class="bk-fallback"><span data-i18n="bk.fallback">Забронювати столик можна за телефоном — щодня з 10:00 до 22:00.</span> <a class="ac-link" href="tel:+380679255862">+380 67 925 58 62</a></p>
       <div class="bk-body" hidden>
@@ -1325,15 +1325,15 @@
             <p class="bk-note-l" id="bk-note-l" data-i18n="bk.preview">Ваша записка</p>
             <p class="bk-note-text hand" id="bk-note-text"></p>
           </div>
-          <div class="bk-actions">
-            <a class="btn btn--cherry" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="bk.call">Подзвонити</span></a>
-            <button class="btn btn--ink-outline bk-copy" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="bk.copy">Скопіювати записку</span></button>
+          <div class="bk-call-wrap">
+            <a class="btn btn--cherry bk-call" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span class="bk-call-t"><span class="bk-call-l" data-i18n="bk.call">Подзвонити й забронювати</span><span class="bk-call-n">+380 67 925 58 62</span></span></a>
           </div>
+          <p class="bk-confirm"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="bk.confirm">Столик підтверджується лише телефоном — сама записка нікуди не надсилається.</span></p>
           <div class="bk-msgs" hidden>
             <p class="bk-msgs-l" data-i18n="bk.send">Або надішліть у месенджер:</p>
             <div class="bk-msg-btns"></div>
           </div>
-          <p class="bk-confirm"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="bk.confirm">Столик підтверджується лише телефоном — записка просто допоможе нічого не забути.</span></p>
+          <button class="bk-copy" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="bk.copy">Скопіювати записку</span></button>
           <p class="bk-privacy" data-i18n="bk.privacy">Ми нічого не надсилаємо й не зберігаємо: записка живе лише у вашому браузері.</p>
         </div>
       </div>

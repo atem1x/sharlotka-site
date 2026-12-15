@@ -1437,11 +1437,31 @@ input[type="date"].bk-input::-webkit-calendar-picker-indicator { cursor: pointer
 }
 .bk-note-l { margin-bottom: 4px; font: 600 .66rem/1.3 var(--f-ui); letter-spacing: .28em; text-transform: uppercase; color: var(--ink-3); }
 .bk-note-text { min-height: 9em; white-space: pre-line; overflow-wrap: anywhere; font-size: clamp(1.28rem, 2vw, 1.48rem); line-height: 32px; color: var(--ink); }
-.bk-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+/* Дзвінок — головна дія: бронь лише телефоном */
+.bk-call-wrap { display: grid; }
+.bk-call { width: 100%; min-height: 64px; padding: 10px 1.4em; gap: .8em; font-size: 1.02rem; white-space: normal; text-align: left; }
+.bk-call .ico { width: 1.35em; height: 1.35em; flex: none; }
+.bk-call-t { display: grid; gap: 3px; }
+.bk-call-l { font: 700 1.08rem/1.15 var(--f-ui); letter-spacing: .01em; }
+.bk-call-n { font: 600 .92rem/1.2 var(--f-ui); letter-spacing: .04em; opacity: .9; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-copy {
+  justify-self: start; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0;
+  border: 0; background: none; cursor: pointer; color: var(--ink-2);
+  font: 600 .88rem/1.2 var(--f-ui); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em;
+}
+.bk-copy:hover { color: var(--cherry-deep); }
+.bk-copy .ico { width: 1.05em; height: 1.05em; }
+@media (max-width: 959px) {
+  /* на телефоні кнопка дзвінка «пливе» внизу екрана, поки заповнюють записку */
+  .bk-body { gap: 18px; }
+  .bk-form { margin-bottom: 18px; }
+  .bk-side { display: contents; }
+  .bk-call-wrap { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 6; }
+}
 .bk-msgs-l { margin-bottom: 8px; font: 600 .72rem/1.3 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .bk-msg-btns { display: flex; flex-wrap: wrap; gap: 8px 10px; }
-.bk-confirm { display: flex; align-items: flex-start; gap: 10px; font: 600 .9rem/1.45 var(--f-ui); color: var(--ink); }
-.bk-confirm .ico { margin-top: .05em; color: var(--cherry); }
+.bk-confirm { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-left: 3px solid var(--cherry); border-radius: 0 6px 6px 0; background: rgba(166, 30, 45, .07); font: 700 .98rem/1.45 var(--f-ui); color: var(--cherry-deep); }
+.bk-confirm .ico { flex: none; margin-top: .1em; color: var(--cherry); }
 .bk-privacy { font: italic 400 .9rem/1.5 var(--f-body); color: var(--ink-3); }
 
 /* =====================================================================
