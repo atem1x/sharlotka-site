@@ -1743,8 +1743,8 @@
    * ===================================================================== */
   function boot() {
     safe(initConfig, 'config');
-    safe(initLang, 'lang');
     safe(buildPicks, 'pickdata');
+    safe(initLang, 'lang');
     safe(initMenu, 'menu');
     safe(initBanquet, 'banquet');
     safe(initPicks, 'picks');
