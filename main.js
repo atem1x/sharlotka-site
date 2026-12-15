@@ -1306,6 +1306,95 @@
    * «Записка Шарлотті Мойсеївні» — складає текст для бронювання.
    * Нічого нікуди не надсилає: текст можна скопіювати, продиктувати або вставити в месенджер.
    * ===================================================================== */
+  /* ---------- Банкетне меню (#banquet-menu): дані з BANQUET_MENU у menu-data.js ---------- */
+  function initBanquet() {
+    var wrap = $('#banquet-menu'), data = window.BANQUET_MENU;
+    if (!wrap || !data || !Array.isArray(data.categories) || !data.categories.length) return;
+    var tabsEl = $('.banq-tabs', wrap), colsEl = $('.banq-cols', wrap);
+    if (!tabsEl || !colsEl) return;
+    var cats = data.categories.filter(function (c) { return c && c.id && Array.isArray(c.items); });
+    var active = cats[0].id;
+    var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+    function amount(w) {
+      if (w === 'portion') return t('banq.portion');
+      return String(w || '').replace(/ /g, ' ');
+    }
+    function catHtml(c, i) {
+      var cur = pick((window.MENU_DATA || {}).currency) || 'грн';
+      var rows = c.items.map(function (it) {
+        if (it.group) return '<li class="banq-group"><span>' + esc(pick(it.group)) + '</span></li>';
+        var price = showPrices() ? priceHtml(it.price, cur) : '';
+        var desc = it.desc ? '<span class="mc-desc">' + esc(pick(it.desc)) + '</span>' : '<span class="mc-desc"></span>';
+        return '<li class="mc-item banq-item"><div class="mc-line"><span class="mc-name">' + esc(nb(pick(it.name))) + '</span>' +
+          '<span class="mc-dots" aria-hidden="true"></span>' + price + '</div>' +
+          '<div class="mc-sub">' + desc + '<span class="mc-weight">' + esc(amount(it.w)) + '</span></div></li>';
+      }).join('');
+      return '<section class="banq-cat' + (c.id === active ? ' is-active' : '') + '" id="banq-' + esc(c.id) + '" role="tabpanel" aria-labelledby="banq-tab-' + esc(c.id) + '">' +
+        '<h4 class="banq-cat-title"><span class="banq-cat-no">' + (ROMAN[i] || '') + '</span><span>' + esc(pick(c.title)) + '</span></h4>' +
+        '<ul class="banq-list">' + rows + '</ul></section>';
+    }
+    function render() {
+      tabsEl.innerHTML = cats.map(function (c) {
+        var on = c.id === active;
+        return '<button class="mc-tab banq-tab" type="button" role="tab" id="banq-tab-' + esc(c.id) + '" aria-controls="banq-' + esc(c.id) + '" aria-selected="' + on + '" tabindex="' + (on ? '0' : '-1') + '" data-id="' + esc(c.id) + '">' + esc(pick(c.title)) + '</button>';
+      }).join('');
+      // на широкому екрані — дві колонки: ліворуч холодні закуски й солодке, праворуч гарячі й основні
+      var html = cats.map(catHtml);
+      var left = [], right = [];
+      cats.forEach(function (c, i) { ((c.id === 'cold' || c.id === 'sweet') ? left : right).push(html[i]); });
+      if (!left.length || !right.length) { left = html.slice(0, Math.ceil(html.length / 2)); right = html.slice(left.length); }
+      colsEl.innerHTML = '<div class="banq-col">' + left.join('') + '</div><div class="banq-col">' + right.join('') + '</div>';
+    }
+    function select(id, focus) {
+      active = id;
+      $$('.banq-tab', tabsEl).forEach(function (b) {
+        var on = b.getAttribute('data-id') === id;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      $$('.banq-cat', colsEl).forEach(function (s) { s.classList.toggle('is-active', s.id === 'banq-' + id); });
+    }
+    tabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.banq-tab') : null;
+      if (b) select(b.getAttribute('data-id'));
+    });
+    tabsEl.addEventListener('keydown', function (e) {
+      var ids = cats.map(function (c) { return c.id; });
+      var i = ids.indexOf(active), n = -1;
+      if (e.key === 'ArrowRight') n = (i + 1) % ids.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + ids.length) % ids.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = ids.length - 1;
+      if (n < 0) return;
+      e.preventDefault();
+      select(ids[n], true);
+    });
+    render();
+    wrap.hidden = false;
+    wrap.classList.add('is-js');
+    onLang(render);
+
+    // «Скласти заявку на банкет» → форма бронювання з приводом «Банкет»
+    $$('.banq-req', wrap).forEach(function (a) {
+      a.addEventListener('click', function () {
+        var r = $('#booking input[name="occ"][value="banquet"]');
+        if (r && !r.checked) {
+          r.checked = true;
+          r.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+    // у формі бронювання: обрано «Банкет» — показуємо посилання на банкетне меню
+    var bLink = $('#booking .bk-banq-link');
+    var form = $('#booking .bk-form');
+    function syncLink() {
+      var r = $('#booking input[name="occ"]:checked');
+      if (bLink) bLink.hidden = !(r && r.value === 'banquet');
+    }
+    if (form && bLink) { form.addEventListener('change', syncLink); syncLink(); }
+  }
+
   function initBooking() {
     var wrap = $('#booking');
     if (!wrap) return;
@@ -1560,6 +1649,7 @@
     safe(initConfig, 'config');
     safe(initLang, 'lang');
     safe(initMenu, 'menu');
+    safe(initBanquet, 'banquet');
     safe(initSearch, 'search');
     safe(initReveal, 'reveal');
     safe(initHeader, 'header');

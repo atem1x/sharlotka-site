@@ -1614,3 +1614,53 @@ input[type="date"].bk-input::-webkit-calendar-picker-indicator { cursor: pointer
   .site-header, .dock, .toc, .lightbox, .toast, .ribbon, .peek-cat, .scroll-cue { display: none !important; }
   body { background: #fff; }
 }
+
+
+/* ======================= Банкетне меню (#banquet-menu) ======================= */
+.banq { max-width: var(--maxw); margin: clamp(48px, 7vw, 88px) auto 0; background: var(--paper-3); color: var(--ink); padding: 12px; box-shadow: 0 30px 60px -24px rgba(30, 4, 8, .7); rotate: .4deg; --focus: var(--cherry-deep); }
+.banq[hidden] { display: none; }
+.banq-inner { padding: clamp(28px, 4.4vw, 60px) clamp(16px, 4.4vw, 64px); border: 1.5px solid var(--sepia); outline: 1px solid rgba(158, 100, 38, .5); outline-offset: -8px; }
+.banq-head { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.banq-title { font: italic 700 clamp(2.2rem, 5vw, 3.8rem)/1.02 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+.banq-sub { font: italic 400 1.02rem/1.5 var(--f-body); color: var(--ink-3); max-width: 30em; text-wrap: balance; }
+.banq-tabs-wrap { margin: 24px calc(-1 * clamp(16px, 4.4vw, 64px)) 6px; padding: 0 clamp(16px, 4.4vw, 64px); overflow-x: auto; scrollbar-width: none; }
+.banq-tabs-wrap::-webkit-scrollbar { display: none; }
+.banq-tabs { display: flex; gap: 8px; width: max-content; margin: 0 auto; padding: 4px 0; }
+.banq-cols { margin-top: 10px; }
+.banq-cat { margin-top: 26px; }
+.banq-cat-title { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; font: italic 600 clamp(1.4rem, 2.6vw, 1.75rem)/1.2 var(--f-display); color: var(--ink); }
+.banq-cat-title::before, .banq-cat-title::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .22; }
+.banq-cat-no { font: 600 .66rem/1 var(--f-ui); letter-spacing: .2em; color: var(--cherry-deep); padding: 6px 8px; border: 1px solid rgba(166, 30, 45, .35); border-radius: 999px; }
+.banq-list { list-style: none; }
+.banq-item { padding: 12px 0 11px; }
+.banq-item .mc-sub { margin-top: 3px; }
+.banq-group { margin: 22px 0 2px; text-align: center; }
+.banq-group span { display: inline-block; font: 600 .7rem/1.4 var(--f-ui); letter-spacing: .28em; text-transform: uppercase; color: var(--cherry-deep); padding: 4px 12px; border-top: 1px solid rgba(166, 30, 45, .3); border-bottom: 1px solid rgba(166, 30, 45, .3); }
+/* Телефон і планшет: одна категорія за раз, перемикаємо вкладками */
+@media (max-width: 959px) {
+  .banq.is-js .banq-cat { display: none; }
+  .banq.is-js .banq-cat.is-active { display: block; animation: pageIn .45s var(--ease-out) both; }
+  .banq-cat { margin-top: 14px; }
+}
+/* Широкий екран: усе меню одразу у дві колонки, вкладки не потрібні */
+@media (min-width: 960px) {
+  .banq-tabs-wrap { display: none; }
+  .banq-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(40px, 5vw, 72px); align-items: start; margin-top: 18px; }
+  .banq-cat + .banq-cat { margin-top: 40px; }
+}
+.banq-terms { margin: clamp(30px, 4vw, 44px) auto 0; max-width: 46em; padding: 18px 20px 18px 22px; border-left: 3px solid var(--cherry); border-radius: 0 8px 8px 0; background: rgba(166, 30, 45, .07); }
+.banq-terms-title { display: flex; align-items: center; gap: 10px; font: 700 .78rem/1.3 var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--cherry-deep); }
+.banq-terms-title .ico { flex: none; width: 20px; height: 20px; color: var(--cherry); }
+.banq-terms-list { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
+@media (min-width: 720px) { .banq-terms-list { grid-template-columns: 1fr 1fr; gap: 10px 28px; } }
+.banq-terms-list li { position: relative; padding-left: 20px; font: 400 1rem/1.5 var(--f-body); color: var(--ink-2); }
+.banq-terms-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; rotate: 45deg; background: var(--cherry); }
+.banq-terms-list b { font-weight: 700; color: var(--cherry-deep); white-space: nowrap; }
+.banq-cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 14px; margin-top: 28px; text-align: center; }
+.banq-tel { gap: .7em; }
+.banq-tel .bk-tel-n { font-variant-numeric: tabular-nums; }
+.banq-cta-sub { flex-basis: 100%; margin: 2px auto 0; }
+@media (max-width: 560px) { .banq-cta .btn { width: 100%; } .banq { rotate: 0deg; } }
+.inv-menu-link { margin-top: -6px; }
+.bk-banq-link { display: inline-flex; margin-top: 12px; font-size: .92rem; }
+.bk-banq-link[hidden] { display: none; }
