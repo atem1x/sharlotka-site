@@ -678,7 +678,7 @@ html:not(.js) .js-copy { display: none; }
   overflow-x: auto; padding: 6px 4px 34px; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scrollbar-width: thin; scrollbar-color: var(--caramel) transparent;
 }
 @media (min-width: 900px) {
-  .vitrine { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; gap: clamp(16px, 2vw, 30px); }
+  .vitrine { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; gap: clamp(16px, 2vw, 30px); }
 }
 .vit-stand { position: relative; display: block; }
 .vit-stand::after {
@@ -689,9 +689,9 @@ html:not(.js) .js-copy { display: none; }
 .vit-item:last-child .vit-stand::after { right: -8px; border-radius: 0 3px 3px 0; }
 @media (max-width: 899px) { .vit-stand::after { left: -10px; right: -10px; } }
 @media (min-width: 900px) {
-  /* одна суцільна полиця замість п'яти шматків */
+  /* одна суцільна полиця замість чотирьох шматків */
   .vit-item:not(:first-child) .vit-stand::after { display: none; }
-  .vit-item:first-child .vit-stand::after { left: -18px; right: calc(-4 * (100% + clamp(16px, 2vw, 30px)) - 18px); border-radius: 3px; }
+  .vit-item:first-child .vit-stand::after { left: -18px; right: calc(-3 * (100% + clamp(16px, 2vw, 30px)) - 18px); border-radius: 3px; }
 }
 .vit-item { scroll-snap-align: start; position: relative; z-index: 0; }
 .vit-link { display: block; text-decoration: none; color: inherit; border-radius: 12px; }

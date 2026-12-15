@@ -126,12 +126,6 @@
   "orient": "landscape"
  },
  {
-  "file": "tea-blue.jpg",
-  "w": 1280,
-  "h": 854,
-  "orient": "landscape"
- },
- {
   "file": "cookies.jpg",
   "w": 1280,
   "h": 854,
@@ -150,43 +144,13 @@
   "orient": "landscape"
  },
  {
-  "file": "varenyky-making.jpg",
-  "w": 1280,
-  "h": 854,
-  "orient": "landscape"
- },
- {
   "file": "flour-heart.jpg",
   "w": 1280,
   "h": 854,
   "orient": "landscape"
  },
  {
-  "file": "rolling-dough.jpg",
-  "w": 1280,
-  "h": 854,
-  "orient": "landscape"
- },
- {
-  "file": "dumplings-hands.jpg",
-  "w": 1280,
-  "h": 854,
-  "orient": "landscape"
- },
- {
   "file": "pelmeni-board.jpg",
-  "w": 1280,
-  "h": 854,
-  "orient": "landscape"
- },
- {
-  "file": "varenyky-board.jpg",
-  "w": 1280,
-  "h": 854,
-  "orient": "landscape"
- },
- {
-  "file": "varenyky-plate.jpg",
   "w": 1280,
   "h": 854,
   "orient": "landscape"
