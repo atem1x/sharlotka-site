@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&amp;family=Marck+Script&amp;family=Montserrat:wght@500..700&amp;family=Playfair+Display:ital,wght@0,400;1,400..800&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/full/house-garden.jpg" imagesrcset="assets/img/thumb/house-garden.jpg 720w, assets/img/full/house-garden.jpg 1280w" imagesizes="(min-width: 1000px) 580px, 90vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261215s">
+<link rel="stylesheet" href="styles.css?v=20261215t">
 <script>
   /* Прогресивне покращення: стани «до анімації» вмикаються лише з JS.
      Страховки: якщо main.js не завантажився за 3 с або сторінка не малюється
@@ -73,7 +73,7 @@
   "@type": "Restaurant",
   "name": "Кафе «Шарлотка»",
   "alternateName": "Sharlotka family cafe",
-  "description": "Сімейне кафе з власною кондитерською: європейська та італійська кухня, «Італійська сторінка» (паста й піца 32 см), торти на замовлення, банкети й свята.",
+  "description": "Сімейне кафе з власною кондитерською: європейська та італійська кухня, «Піца та паста» (піца 32 см і паста), торти на замовлення, банкети й свята.",
   "image": "assets/img/full/house-garden.jpg",
   "address": {
     "@type": "PostalAddress",
@@ -106,10 +106,10 @@
 </script>
 <!-- Спершу власні скрипти (тексти, меню, налаштування, логіка), потім бібліотеки анімацій з CDN:
      так мова, меню й статус оживають, не чекаючи на сторонні сервери. -->
-<script src="i18n.js?v=20261215s" defer></script>
-<script src="menu-data.js?v=20261215s" defer></script>
-<script src="site-config.js?v=20261215s" defer></script>
-<script src="main.js?v=20261215s" defer></script>
+<script src="i18n.js?v=20261215t" defer></script>
+<script src="menu-data.js?v=20261215t" defer></script>
+<script src="site-config.js?v=20261215t" defer></script>
+<script src="main.js?v=20261215t" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
@@ -509,7 +509,7 @@
             <p class="it-list" data-i18n="it.pastaList">Карбонара · Фетучіні з лососем · Фарфале з вершково-шпинатним соусом · Пене з куркою · Лазанья · Ньокі з лісовими грибами</p>
           </div>
         </div>
-        <a class="link-arrow" href="#menu" data-menu-tab="italian" data-reveal><span data-i18n="it.toMenu">Відкрити італійську сторінку меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link-arrow" href="#menu" data-menu-tab="italian" data-reveal><span data-i18n="it.toMenu">Піца та паста в меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="note note--it hand" data-reveal><span data-i18n="it.note">Італійці, звісно, сперечатимуться. Але нашої піци вони ще не куштували.</span></p>
       </div>
 
@@ -656,7 +656,7 @@
       </ul>
       </div>
       <div class="mc-panel" id="static-italian">
-      <div class="mc-panel-head"><h3 class="mc-cat-title">Італійська сторінка</h3>
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Піца та паста</h3>
       <p class="mc-cat-sub">паста й піца 32 см</p>
       <figure class="mc-quote"><blockquote><p>«Одеса — це та сама Сицилія, тільки шкода, що ми не острів!»</p></blockquote><figcaption>Шарлотта Мойсеївна</figcaption></figure>
       </div>
