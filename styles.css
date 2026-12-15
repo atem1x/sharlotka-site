@@ -835,6 +835,21 @@ html:not(.js) .js-copy { display: none; }
 .mc-pick[aria-pressed="true"] { background: var(--cherry); border-color: var(--cherry); color: #fff; }
 .mc-pick:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
 .mc-dots + .mc-price + .mc-pick, .mc-dots + .mc-amount + .mc-pick { margin-left: 8px; }
+/* Лічильник порцій «− N +» замість відмітки */
+.mc-qty {
+  flex: none; align-self: center; display: inline-flex; align-items: center; height: 28px; margin-left: auto;
+  border: 1.5px solid var(--cherry); border-radius: 999px; background: rgba(255, 255, 255, .55); color: var(--cherry);
+}
+.mc-dots + .mc-price + .mc-qty, .mc-dots + .mc-amount + .mc-qty { margin-left: 8px; }
+.mc-step {
+  position: relative; display: inline-grid; place-items: center; width: 28px; height: 100%; padding: 0; border: 0; background: none;
+  color: inherit; font: 600 1.05rem/1 var(--f-ui); cursor: pointer; border-radius: 999px;
+}
+.mc-step::after { content: ""; position: absolute; inset: -8px -2px; }
+.mc-step:hover { background: rgba(166, 30, 45, .1); }
+.mc-step:disabled { opacity: .35; cursor: default; }
+.mc-step:focus-visible { outline: 2px solid var(--cherry); outline-offset: 1px; }
+.mc-qty-n { min-width: 18px; text-align: center; font: 600 .92rem/1 var(--f-ui); color: #2a1a12; }
 .mc-wa-cta { margin: 22px 0 4px; text-align: center; }
 .mc-wa-cta .btn .ico, .banq-wa .ico { color: #2f7d52; }
 .mc-wa-cta .btn:hover .ico, .banq-wa:hover .ico { color: inherit; }

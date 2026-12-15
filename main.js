@@ -73,14 +73,32 @@
      PICK: ключ → назви для повідомлення {uk, ru, banq}; ключ не залежить від мови. */
   var PICK_KEY = 'sh-picks';
   var PICK = {};
+  /* picks — порядок вибору (ключі), QTY — кількість порцій по ключу. У localStorage: [[ключ, N], …]. */
+  var QTY = {};
   var picks = (function () {
-    try { var a = JSON.parse(lsGet(PICK_KEY) || '[]'); return Array.isArray(a) ? a.filter(function (k) { return typeof k === 'string'; }) : []; } catch (e) { return []; }
+    var out = [];
+    try {
+      var a = JSON.parse(lsGet(PICK_KEY) || '[]');
+      if (!Array.isArray(a)) return out;
+      a.forEach(function (e) {
+        var k = typeof e === 'string' ? e : (Array.isArray(e) ? e[0] : null);
+        var n = Array.isArray(e) ? parseInt(e[1], 10) : 1;
+        if (typeof k !== 'string' || QTY[k] || !(n > 0)) return;
+        QTY[k] = Math.min(n, 99); out.push(k);
+      });
+    } catch (e) {}
+    return out;
   })();
+  function unitOf(w) { return String(w || '').replace(/[\s\u00a0]+/g, ' ').trim(); }
+  function withUnit(name, u) {
+    if (!u) return name;
+    return /\)$/.test(name) ? name.slice(0, -1) + ', ' + u + ')' : name + ' (' + u + ')';
+  }
   function withGroup(g, n) { return (g && /^(з|зі|із|с|со)\s/i.test(n)) ? g + ' ' + n.charAt(0).toLowerCase() + n.slice(1) : n; }
   function buildPicks() {
     var M = window.MENU_DATA, B = window.BANQUET_MENU;
-    function reg(scope, cid, it, uk, ru, banq) {
-      var key = scope + ':' + cid + ':' + uk;
+    function reg(scope, cid, it, k, uk, ru, banq) {
+      var key = scope + ':' + cid + ':' + k;
       it._pk = key;
       PICK[key] = { uk: uk, ru: ru, banq: banq };
     }
@@ -93,7 +111,11 @@
         var uk = typo(it.name.uk || ''), ru = typo(it.name.ru || it.name.uk || '');
         if (it.pickName) { uk = typo(it.pickName.uk); ru = typo(it.pickName.ru || it.pickName.uk); }
         else if (count[it.name.uk] > 1 && it.weight) { uk += ' (' + it.weight + ')'; ru += ' (' + it.weight + ')'; }
-        reg('m', c.id, it, uk, ru, false);
+        var key0 = uk;
+        if (c.id === 'patisserie' && it.weight && !(count[it.name.uk] > 1 && !it.pickName)) {
+          uk = withUnit(uk, unitOf(it.weight)); ru = withUnit(ru, unitOf(it.weight));
+        }
+        reg('m', c.id, it, key0, uk, ru, false);
       });
     });
     if (B && Array.isArray(B.categories)) B.categories.forEach(function (c) {
@@ -105,15 +127,26 @@
         if (!it.name) return;
         var uk = withGroup(g ? typo(g.uk || '') : '', typo(it.name.uk || ''));
         var ru = withGroup(g ? typo(g.ru || g.uk || '') : '', typo(it.name.ru || it.name.uk || ''));
-        reg('b', c.id, it, uk, ru, true);
+        var L = window.I18N || {};
+        var uU = it.w === 'portion' ? ((L.uk || {})['banq.portion'] || '') : unitOf(it.w);
+        var uR = it.w === 'portion' ? ((L.ru || {})['banq.portion'] || uU) : unitOf(it.w);
+        reg('b', c.id, it, uk, withUnit(uk, uU), withUnit(ru, uR), true);
       });
     });
   }
-  function pickBtn(it) {
-    var key = it && it._pk;
+  function pickBtn(it) { return pickCtl(it && it._pk); }
+  function pickCtl(key) {
     if (!key || !PICK[key]) return '';
-    var label = fill(t('pick.label'), { name: PICK[key][lang] || PICK[key].uk });
-    return '<button type="button" class="mc-pick" data-pick="' + esc(key) + '" aria-pressed="' + (picks.indexOf(key) >= 0) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + icon('i-check') + '</button>';
+    var name = PICK[key][lang] || PICK[key].uk, n = QTY[key] || 0, k = esc(key);
+    if (!n) {
+      var label = fill(t('pick.label'), { name: name });
+      return '<button type="button" class="mc-pick" data-pick="' + k + '" aria-pressed="false" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + icon('i-check') + '</button>';
+    }
+    var less = fill(t('pick.less'), { name: name }), more = fill(t('pick.more'), { name: name });
+    return '<span class="mc-qty" data-pick="' + k + '" role="group" aria-label="' + esc(name) + '">' +
+      '<button type="button" class="mc-step" data-step="-1" aria-label="' + esc(less) + '" title="' + esc(less) + '">−</button>' +
+      '<span class="mc-qty-n" aria-live="polite">' + n + '</span>' +
+      '<button type="button" class="mc-step" data-step="1" aria-label="' + esc(more) + '" title="' + esc(more) + '"' + (n >= 99 ? ' disabled' : '') + '>+</button></span>';
   }
   function icon(id) { return '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function hash(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h >>> 0); }
@@ -1368,34 +1401,60 @@
     var bar = $('#pick-bar');
     if (!bar) return;
     var go = $('.pick-go', bar), lbl = $('.pick-go-label', bar), clr = $('.pick-clear', bar);
-    function chosen() { return picks.filter(function (k) { return PICK[k]; }); }
-    function save() { lsSet(PICK_KEY, JSON.stringify(picks)); }
+    function chosen() { return picks.filter(function (k) { return PICK[k] && QTY[k] > 0; }); }
+    function save() { lsSet(PICK_KEY, JSON.stringify(picks.map(function (k) { return [k, QTY[k] || 1]; }))); }
     function message(list) {
       var banq = list.some(function (k) { return PICK[k].banq; });
       var lines = banq ? [t('wa.banq'), t('wa.listHead')] : [t('wa.list')];
-      list.forEach(function (k) { lines.push('— ' + (PICK[k][lang] || PICK[k].uk)); });
+      list.forEach(function (k) { lines.push('— ' + (PICK[k][lang] || PICK[k].uk) + ' × ' + QTY[k]); });
       return lines.join('\n');
     }
-    function sync() {
-      $$('.mc-pick').forEach(function (b) { b.setAttribute('aria-pressed', String(picks.indexOf(b.getAttribute('data-pick')) >= 0)); });
+    function setQty(key, n) {
+      n = Math.max(0, Math.min(99, n | 0));
+      var i = picks.indexOf(key);
+      if (n) { QTY[key] = n; if (i < 0) picks.push(key); }
+      else { delete QTY[key]; if (i >= 0) picks.splice(i, 1); }
+    }
+    function redraw(key, focus) {
+      var html = pickCtl(key);
+      $$('[data-pick]').forEach(function (el) {
+        if (el.getAttribute('data-pick') !== key) return;
+        var tmp = doc.createElement('span'); tmp.innerHTML = html;
+        var nu = tmp.firstChild; if (!nu) return;
+        var had = el.contains(doc.activeElement);
+        el.parentNode.replaceChild(nu, el);
+        if (had && focus) { var f = nu.matches(focus) ? nu : nu.querySelector(focus); if (f) f.focus(); }
+      });
     }
     function update() {
       var list = chosen();
       bar.hidden = !list.length;
       doc.body.classList.toggle('has-picks', list.length > 0);
       if (!list.length) return;
-      if (lbl) lbl.textContent = fill(t('pick.go'), { n: list.length });
+      var total = list.reduce(function (s, k) { return s + QTY[k]; }, 0);
+      if (lbl) lbl.textContent = fill(t('pick.go'), { n: total });
       if (go) go.setAttribute('href', waLink(message(list)));
     }
     doc.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('.mc-pick');
-      if (!b) return;
+      if (!e.target.closest) return;
+      var b = e.target.closest('.mc-pick'), s = e.target.closest('.mc-step');
+      if (!b && !s) return;
       e.preventDefault();
-      var key = b.getAttribute('data-pick'), i = picks.indexOf(key);
-      if (i >= 0) picks.splice(i, 1); else picks.push(key);
-      save(); sync(); update();
+      var key, focus;
+      if (b) { key = b.getAttribute('data-pick'); setQty(key, 1); focus = '.mc-step[data-step="1"]'; }
+      else {
+        var box = s.closest('.mc-qty'); if (!box) return;
+        key = box.getAttribute('data-pick');
+        var d = parseInt(s.getAttribute('data-step'), 10) || 0;
+        setQty(key, (QTY[key] || 0) + d);
+        focus = QTY[key] ? '.mc-step[data-step="' + d + '"]' : '.mc-pick';
+      }
+      save(); redraw(key, focus); update();
     });
-    if (clr) clr.addEventListener('click', function () { picks = []; save(); sync(); update(); });
+    if (clr) clr.addEventListener('click', function () {
+      var old = picks.slice(); picks = []; QTY = {}; save();
+      old.forEach(function (k) { redraw(k); }); update();
+    });
     onLang(update);
     update();
   }
