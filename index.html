@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&amp;family=Marck+Script&amp;family=Montserrat:wght@500..700&amp;family=Playfair+Display:ital,wght@0,400;1,400..800&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/full/house-garden.jpg" imagesrcset="assets/img/thumb/house-garden.jpg 720w, assets/img/full/house-garden.jpg 1280w" imagesizes="(min-width: 1000px) 580px, 90vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261215t">
+<link rel="stylesheet" href="styles.css?v=20261215u">
 <script>
   /* Прогресивне покращення: стани «до анімації» вмикаються лише з JS.
      Страховки: якщо main.js не завантажився за 3 с або сторінка не малюється
@@ -106,10 +106,10 @@
 </script>
 <!-- Спершу власні скрипти (тексти, меню, налаштування, логіка), потім бібліотеки анімацій з CDN:
      так мова, меню й статус оживають, не чекаючи на сторонні сервери. -->
-<script src="i18n.js?v=20261215t" defer></script>
-<script src="menu-data.js?v=20261215t" defer></script>
-<script src="site-config.js?v=20261215t" defer></script>
-<script src="main.js?v=20261215t" defer></script>
+<script src="i18n.js?v=20261215u" defer></script>
+<script src="menu-data.js?v=20261215u" defer></script>
+<script src="site-config.js?v=20261215u" defer></script>
+<script src="main.js?v=20261215u" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
@@ -208,7 +208,7 @@
     <nav class="main-nav" aria-label="Розділи" data-i18n-attr="aria-label:nav.label">
       <ul>
         <li><a href="#letter"><span class="nav-num" aria-hidden="true">I</span><span data-i18n="nav.letter">Лист</span></a></li>
-        <li><a href="#signature"><span class="nav-num" aria-hidden="true">II</span><span data-i18n="nav.signature">Фірмове</span></a></li>
+        <li><a href="#signature"><span class="nav-num" aria-hidden="true">II</span><span data-i18n="nav.signature">Життя «Шарлотки»</span></a></li>
         <li><a href="#menu"><span class="nav-num" aria-hidden="true">III</span><span data-i18n="nav.menu">Меню</span></a></li>
         <li><a href="#celebrations"><span class="nav-num" aria-hidden="true">IV</span><span data-i18n="nav.celebrations">Свята</span></a></li>
         <li><a href="#home"><span class="nav-num" aria-hidden="true">V</span><span data-i18n="nav.home">Дім</span></a></li>
@@ -247,7 +247,7 @@
     </div>
     <ol class="toc-list">
       <li><a href="#letter"><span class="toc-num" aria-hidden="true">I</span><span class="toc-name" data-i18n="toc.letter">Лист від господині</span><span class="toc-dots" aria-hidden="true"></span></a></li>
-      <li><a href="#signature"><span class="toc-num" aria-hidden="true">II</span><span class="toc-name" data-i18n="toc.signature">Фірмові сторінки</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#signature"><span class="toc-num" aria-hidden="true">II</span><span class="toc-name" data-i18n="toc.signature">Життя «Шарлотки»</span><span class="toc-dots" aria-hidden="true"></span></a></li>
       <li><a href="#menu"><span class="toc-num" aria-hidden="true">III</span><span class="toc-name" data-i18n="toc.menu">Меню</span><span class="toc-dots" aria-hidden="true"></span></a></li>
       <li><a href="#celebrations"><span class="toc-num" aria-hidden="true">IV</span><span class="toc-name" data-i18n="toc.celebrations">Свята</span><span class="toc-dots" aria-hidden="true"></span></a></li>
       <li><a href="#home"><span class="toc-num" aria-hidden="true">V</span><span class="toc-name" data-i18n="toc.home">Дім і сад</span><span class="toc-dots" aria-hidden="true"></span></a></li>
@@ -431,7 +431,7 @@
 <section class="chapter chapter--signature" id="signature" aria-labelledby="ch2-title">
   <header class="chapter-head" data-reveal>
     <p class="chapter-num"><span data-i18n="ch2.num">Розділ II</span></p>
-    <h2 class="chapter-title" id="ch2-title" data-split data-i18n="ch2.title">Фірмові сторінки</h2>
+    <h2 class="chapter-title" id="ch2-title" data-split data-i18n="ch2.title">Життя «Шарлотки»</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
     <p class="chapter-sub" data-i18n="ch2.sub">у якому ми печемо торти й трохи говоримо італійською</p>
   </header>
@@ -492,12 +492,12 @@
     </ul>
   </div>
 
-  <!-- II.2 Італійська сторінка -->
+  <!-- II.2 Піца та паста -->
   <div class="italian" id="italian">
     <div class="it-grid">
       <div class="it-copy">
         <p class="page-label" data-i18n="it.label">Сторінка друга</p>
-        <h3 class="sub-title" data-reveal data-i18n-html="it.title">Італійська <em>сторінка</em></h3>
+        <h3 class="sub-title" data-reveal data-i18n-html="it.title">Піца та <em>паста</em></h3>
         <p class="body-l" data-reveal data-i18n="it.text">Паста, лазанья, різото з морепродуктами й піца діаметром 32 сантиметри. Карбонару гості хвалять у відгуках — і ми з ними згодні.</p>
         <div class="it-lists" data-reveal>
           <div>
