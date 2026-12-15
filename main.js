@@ -29,7 +29,7 @@
     display: (CFG.phone && CFG.phone.display) || DEF.phoneDisplay,
     tel: (CFG.phone && CFG.phone.tel) || '+380679255862'
   };
-  var INSTAGRAM_URL = CFG.instagram || 'https://www.instagram.com/sharlotka_family_cafe/';
+  var INSTAGRAM_URL = CFG.instagram || 'https://www.instagram.com/sharlotka_cafe_avangard/';
   var INSTAGRAM_PHOTOS = (Array.isArray(CFG.instagramPhotos) && CFG.instagramPhotos.length) ? CFG.instagramPhotos : [];
 
   var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };

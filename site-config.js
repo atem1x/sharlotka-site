@@ -31,7 +31,7 @@ window.SITE_CONFIG = {
   },
 
   /* Посилання */
-  instagram: "https://www.instagram.com/sharlotka_family_cafe/",
+  instagram: "https://www.instagram.com/sharlotka_cafe_avangard/",
   facebook: "https://www.facebook.com/cafesharlotka/",
   maps: {
     /* «Маршрут» — прокладає дорогу до кафе */
