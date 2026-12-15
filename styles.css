@@ -1458,6 +1458,10 @@ input[type="date"].bk-input::-webkit-calendar-picker-indicator { cursor: pointer
   .bk-side { display: contents; }
   .bk-call-wrap { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 6; }
 }
+@media (max-width: 899px) {
+  /* над мобільною панеллю (.dock), щоб її не перекривати */
+  .bk-call-wrap { bottom: calc(78px + env(safe-area-inset-bottom)); }
+}
 .bk-msgs-l { margin-bottom: 8px; font: 600 .72rem/1.3 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .bk-msg-btns { display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .bk-confirm { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-left: 3px solid var(--cherry); border-radius: 0 6px 6px 0; background: rgba(166, 30, 45, .07); font: 700 .98rem/1.45 var(--f-ui); color: var(--cherry-deep); }
