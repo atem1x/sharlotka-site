@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
 
   /* Посилання */
   instagram: "https://www.instagram.com/sharlotka_cafe_avangard/",
-  facebook: "https://www.facebook.com/cafesharlotka/",
+  facebook: "https://www.facebook.com/fruktova8/",
   maps: {
     /* «Маршрут» — прокладає дорогу до кафе */
     route: "https://www.google.com/maps/dir/?api=1&destination=46.4659976,30.615139",
