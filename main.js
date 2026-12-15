@@ -1435,15 +1435,23 @@
       if (lbl) lbl.textContent = fill(t('pick.go'), { n: total });
       if (go) go.setAttribute('href', waLink(message(list)));
     }
+    /* Ціль дотику на телефоні буває іконкою (svg/use) або текстом — шукаємо кнопку вгору по дереву самі */
+    function up(el, cls) {
+      for (var n = 0; el && n < 8; n++, el = el.parentNode) {
+        if (el.correspondingUseElement) el = el.correspondingUseElement;
+        if (el.nodeType === 1 && el.classList && el.classList.contains(cls)) return el;
+      }
+      return null;
+    }
     doc.addEventListener('click', function (e) {
-      if (!e.target.closest) return;
-      var b = e.target.closest('.mc-pick'), s = e.target.closest('.mc-step');
+      var tgt = e.target;
+      var b = up(tgt, 'mc-pick'), s = b ? null : up(tgt, 'mc-step');
       if (!b && !s) return;
       e.preventDefault();
       var key, focus;
       if (b) { key = b.getAttribute('data-pick'); setQty(key, 1); focus = '.mc-step[data-step="1"]'; }
       else {
-        var box = s.closest('.mc-qty'); if (!box) return;
+        var box = up(s, 'mc-qty'); if (!box) return;
         key = box.getAttribute('data-pick');
         var d = parseInt(s.getAttribute('data-step'), 10) || 0;
         setQty(key, (QTY[key] || 0) + d);

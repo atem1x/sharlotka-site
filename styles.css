@@ -744,7 +744,7 @@ html:not(.js) .js-copy { display: none; }
 .menu-card::before, .menu-card::after { content: ""; position: absolute; pointer-events: none; }
 .menu-card::before { inset: 12px; border: 1px solid rgba(42, 26, 18, .32); }
 .menu-card::after { inset: 17px; border: 1px solid rgba(42, 26, 18, .12); }
-.mc-corner { position: absolute; width: clamp(40px, 5vw, 60px); height: clamp(40px, 5vw, 60px); color: var(--sepia); z-index: 1; }
+.mc-corner { position: absolute; width: clamp(40px, 5vw, 60px); height: clamp(40px, 5vw, 60px); color: var(--sepia); z-index: 1; pointer-events: none; }
 .mc-corner--tl { left: 6px; top: 6px; }
 .mc-corner--tr { right: 6px; top: 6px; transform: scaleX(-1); }
 .mc-corner--bl { left: 6px; bottom: 6px; transform: scaleY(-1); }
@@ -830,8 +830,9 @@ html:not(.js) .js-copy { display: none; }
   transition: background-color .2s, color .2s, border-color .2s;
 }
 .mc-pick::after { content: ""; position: absolute; inset: -9px; }
-.mc-pick .ico { width: 16px; height: 16px; }
-.mc-pick:hover { border-color: var(--cherry); color: rgba(166, 30, 45, .35); }
+.mc-pick .ico { width: 16px; height: 16px; pointer-events: none; }
+.mc-pick, .mc-step, .pick-clear, .pick-go { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .mc-pick:hover { border-color: var(--cherry); color: rgba(166, 30, 45, .35); } }
 .mc-pick[aria-pressed="true"] { background: var(--cherry); border-color: var(--cherry); color: #fff; }
 .mc-pick:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
 .mc-dots + .mc-price + .mc-pick, .mc-dots + .mc-amount + .mc-pick { margin-left: 8px; }
