@@ -454,6 +454,24 @@
     return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + '</span>' + sub + meta + '</li>';
   }
 
+  /* Підзаголовки всередині розділу: { group: {uk, ru}, quote? } у списку items. */
+  function panelBody(items, sp, cur) {
+    var html = '', open = false;
+    items.forEach(function (it) {
+      if (!it) return;
+      if (it.group) {
+        if (open) { html += '</ul>'; open = false; }
+        var q = it.quote ? '<p class="mc-subquote">«' + esc(nb(pick(it.quote))) + '» <span>' + esc(t('menu.quoteBy')) + '</span></p>' : '';
+        html += '<div class="mc-subhead"><h4 class="mc-subtitle">' + esc(pick(it.group)) + '</h4>' + q + '</div>';
+        return;
+      }
+      if (!it.name) return;
+      if (!open) { html += '<ul class="mc-items">'; open = true; }
+      html += itemHtml(it, sp, cur, null);
+    });
+    return html + (open ? '</ul>' : '');
+  }
+
   function renderMenu() {
     var tabsEl = $('#menu-tabs');
     var panelsEl = $('#menu-panels');
@@ -465,7 +483,7 @@
 
     tabsEl.innerHTML = cats.map(function (c) {
       var sel = c._sid === activeTab;
-      var n = (c.items || []).length;
+      var n = (c.items || []).filter(function (it) { return it && it.name; }).length;
       return '<button class="mc-tab" type="button" role="tab" id="tab-' + c._sid + '" aria-controls="panel-' + c._sid + '" aria-selected="' + sel + '" tabindex="' + (sel ? '0' : '-1') + '" data-tab="' + c._sid + '">' + esc(pick(c.title)) +
         (n ? '<span class="mc-tab-n" aria-hidden="true">' + n + '</span>' : '') + '</button>';
     }).join('');
@@ -482,7 +500,7 @@
         '</nav>';
       return '<div class="mc-panel" role="tabpanel" id="panel-' + c._sid + '" aria-labelledby="tab-' + c._sid + '" tabindex="0"' + (sel ? '' : ' hidden') + '>' +
         '<div class="mc-panel-head"><h3 class="mc-cat-title">' + esc(pick(c.title)) + '</h3>' + sub + quote + note + '</div>' +
-        '<ul class="mc-items">' + (c.items || []).map(function (it) { return itemHtml(it, sp, cur, null); }).join('') + '</ul>' + pager + '</div>';
+        panelBody(c.items || [], sp, cur) + pager + '</div>';
     }).join('');
 
     var note = $('.js-price-note');
