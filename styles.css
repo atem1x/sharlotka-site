@@ -1659,7 +1659,7 @@ input[type="date"].bk-input::-webkit-calendar-picker-indicator { cursor: pointer
 .banq-cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 14px; margin-top: 28px; text-align: center; }
 .banq-tel { gap: .7em; }
 .banq-tel .bk-tel-n { font-variant-numeric: tabular-nums; }
-.banq-cta-sub { flex-basis: 100%; margin: 2px auto 0; }
+.banq-cta .banq-cta-sub { flex: 0 0 100%; max-width: none; margin: 2px 0 0; }
 @media (max-width: 560px) { .banq-cta .btn { width: 100%; } .banq { rotate: 0deg; } }
 .inv-menu-link { margin-top: -6px; }
 .bk-banq-link { display: inline-flex; margin-top: 12px; font-size: .92rem; }
