@@ -341,7 +341,7 @@ html:not(.js) .js-copy { display: none; }
   .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
   .hero-collage { grid-column: 2; grid-row: 1; }
 }
-/* 1000–1279px: «Шарлотка» менша, щоб не наїжджати на штемпель «10–23» (специфічніше за базове .ht-name нижче) */
+/* 1000–1279px: «Шарлотка» менша, щоб не наїжджати на штемпель «10–22» (специфічніше за базове .ht-name нижче) */
 @media (min-width: 1000px) and (max-width: 1279px) { .hero-title .ht-name { font-size: 8.4vw; } }
 
 .hero-title { position: relative; margin: 6px 0 2px; line-height: .9; color: var(--ink); width: fit-content; }

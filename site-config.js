@@ -45,11 +45,11 @@ window.SITE_CONFIG = {
    * byDay — винятки за днями тижня: 0 — неділя, 1 — понеділок … 6 — субота.
    *   Приклад: byDay: { "1": { open: "12:00", close: "22:00" }, "2": null }  (null — вихідний)
    *   Коли є винятки, «щодня» на сторінці саме зміниться на «є винятки» / «ЗА ГРАФІКОМ».
-   *   Але оновіть ще й meta.desc в i18n.js («Щодня 10:00–23:00») та openingHoursSpecification
+   *   Але оновіть ще й meta.desc в i18n.js («Щодня 10:00–22:00») та openingHoursSpecification
    *   у JSON-LD в <head> index.html — їх читають Google та інші пошуковики. */
   hours: {
     open: "10:00",
-    close: "23:00",
+    close: "22:00",
     byDay: {}
   },
 
