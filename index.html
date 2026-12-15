@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&amp;family=Marck+Script&amp;family=Montserrat:wght@500..700&amp;family=Playfair+Display:ital,wght@0,400;1,400..800&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/full/house-garden.jpg" imagesrcset="assets/img/thumb/house-garden.jpg 720w, assets/img/full/house-garden.jpg 1280w" imagesizes="(min-width: 1000px) 580px, 90vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261215b">
+<link rel="stylesheet" href="styles.css?v=20261215c">
 <script>
   /* Прогресивне покращення: стани «до анімації» вмикаються лише з JS.
      Страховки: якщо main.js не завантажився за 3 с або сторінка не малюється
@@ -106,10 +106,10 @@
 </script>
 <!-- Спершу власні скрипти (тексти, меню, налаштування, логіка), потім бібліотеки анімацій з CDN:
      так мова, меню й статус оживають, не чекаючи на сторонні сервери. -->
-<script src="i18n.js?v=20261215b" defer></script>
-<script src="menu-data.js?v=20261215b" defer></script>
-<script src="site-config.js?v=20261215b" defer></script>
-<script src="main.js?v=20261215b" defer></script>
+<script src="i18n.js?v=20261215c" defer></script>
+<script src="menu-data.js?v=20261215c" defer></script>
+<script src="site-config.js?v=20261215c" defer></script>
+<script src="main.js?v=20261215c" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
@@ -445,7 +445,7 @@
       <div class="pat-copy">
         <p class="page-label" data-i18n="pat.label">Сторінка перша</p>
         <h3 class="sub-title" data-reveal><span class="initial">К</span><span data-i18n="pat.titleRest">ондитерська</span> <em data-i18n="pat.titleEm">Шарлотти Мойсеївни</em></h3>
-        <p class="body-l" data-reveal data-i18n="pat.text">Торти й пироги цілими — на замовлення: наполеон, «Захер», «Цариця Естер» із макового бісквіту без борошна. Печемо самі, у власній кондитерській, — для свята, для гостей або просто тому, що сьогодні вівторок.</p>
+        <p class="body-l" data-reveal data-i18n="pat.text">Торти на замовлення — майже 30 видів і будь-який дизайн. Розкажіть, яким бачите свій торт, і ми спечемо саме його у власній кондитерській — для свята, для гостей або просто тому, що сьогодні вівторок.</p>
         <ol class="steps" data-reveal>
           <li><span class="steps-n">1</span><span data-i18n="pat.step1">Подзвоніть нам</span></li>
           <li><span class="steps-n">2</span><span data-i18n="pat.step2">Оберіть торт і вагу</span></li>
@@ -453,7 +453,7 @@
         </ol>
         <div class="row-ctas" data-reveal>
           <a class="btn btn--cherry" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="pat.cta">Замовити торт</span></a>
-          <a class="link-arrow" href="#menu" data-menu-tab="patisserie"><span data-i18n="pat.toMenu">Усі торти й ціни</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="#menu" data-menu-tab="patisserie"><span data-i18n="pat.toMenu">Торти й ціни в меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="note note--pat hand" data-reveal>
           <span data-i18n="pat.note">Про дієту поговоримо завтра. Сьогодні — шматочок наполеона.</span>
@@ -504,7 +504,7 @@
           </div>
           <div>
             <h4 class="mini-title" data-i18n="it.pastaTitle">Паста</h4>
-            <p class="it-list" data-i18n="it.pastaList">Карбонара · Аматричана · Фетучіні з лососем · Фарфале зі шпинатним соусом · Пене з куркою · Лазанья</p>
+            <p class="it-list" data-i18n="it.pastaList">Карбонара · Фетучіні з лососем · Фарфале з вершково-шпинатним соусом · Пене з куркою · Лазанья · Ньокі з лісовими грибами</p>
           </div>
         </div>
         <a class="link-arrow" href="#menu" data-menu-tab="italian" data-reveal><span data-i18n="it.toMenu">Відкрити італійську сторінку меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -582,40 +582,70 @@
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Яєчня з беконом, сиром і томатами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">95<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">з тостами</span></span></li>
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Гарячий закритий тост із шинкою та сиром</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">95<span class="mc-cur">грн</span></span></span></li>
       </ul></div>
-      <div class="mc-panel" id="static-starters">
-      <div class="mc-panel-head"><h3 class="mc-cat-title">Закуски</h3>
-      </div><ul class="mc-items">
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Форшмак</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">150 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Оселедчик під чарочку</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">100<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">250 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Паштет із курячої печінки</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">з гарячою чіабатою, 150 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Сирна дошка</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">250<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Деруни з м’ясом і грибами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">270<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">з білим соусом, 300 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Рапани у вершковому соусі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">200<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">з білими грибами, 250 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Мідії у вершковому соусі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">190<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Хвости тигрових креветок</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">220<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">із соусом sweet chili, 10 шт.</span></span></li>
-      </ul></div>
       <div class="mc-panel" id="static-salads">
       <div class="mc-panel-head"><h3 class="mc-cat-title">Салати</h3>
+      <figure class="mc-quote"><blockquote><p>«Салат має бути як чоловік — легкий, свіжий і з перцем.»</p></blockquote><figcaption>Шарлотта Мойсеївна</figcaption></figure>
       </div><ul class="mc-items">
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Грецький</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">110<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">300 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Моцарела з томатами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">110<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">320 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Цезар із куркою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">300 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Цезар із морепродуктами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">190<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">350 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Салат із качиною грудкою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">160<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">і карамелізованими апельсинами, 350 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Вальдорф</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Салат грецький</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">295<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">огірки, помідори, болгарський перець, оливки, сир фета, італійський дресинг</span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Цезар з морепродуктами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">415<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">мікс із зелені, креветки, кальмари, мідії, лосось, корнішони, помідори, грінки, медово-гірчичний соус</span><span class="mc-weight">350 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Цезар з куркою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">295<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">мікс зелені, помідори, куряче філе, грінки, соус блю-чіз</span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Салат з качиною грудкою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">370<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">мікс із зелені, смажене м’ясо качки, карамелізовані апельсини, італійський дресинг</span><span class="mc-weight">350 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Скандинавський салат</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">410<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">мікс зелені, лосось гравлакс, авокадо, томати черрі, огірок, фреш-соус</span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Вальдорф</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">380<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">яблуко, стебло селери, куряче філе, цибуля, виноград, мигдаль, майонезний соус</span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Салат з телячою печінкою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">325<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">мікс із зелені, мариновані огірки й печериці, болгарський перець, помідори, обсмажена печінка з цибулею, майонезний соус</span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Моцарела і томати</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">300<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">свіжі томати, моцарела, соус песто, мікс із зелені</span><span class="mc-weight">320 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Тайський салат</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">370<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">мікс із зелені, телятина, огірки, маринована цибуля, болгарський перець, кунжут, устричний соус</span><span class="mc-weight">320 г</span></span></li>
+      </ul></div>
+      <div class="mc-panel" id="static-soups">
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Супи дня</h3>
+      <p class="mc-cat-sub">які сьогодні — запитайте в офіціанта</p>
+      </div><ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Суп з фрикадельками</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">160<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">400 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Угорський гуляш</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">210<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">400 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Крем-суп грибний</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">190<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">400 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Солянка</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">200<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">400 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Шпинатний крем-суп</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">200<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">400 г</span></span></li>
+      </ul></div>
+      <div class="mc-panel" id="static-starters">
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Холодні закуски</h3>
+      </div><ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Сирна дошка</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">500<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">асорті елітних сирів</span><span class="mc-weight">200/100 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Асорті елітних ковбас</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">400<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Бурата з прошуто</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">580<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">350 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Брускета з тунцем</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">400<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Тартар з телятини</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">450<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Тартар з лосося</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">450<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Оселедчик під горілочку</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">270<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">філе оселедця, маринована цибуля, картопля в мундирах</span><span class="mc-weight">250 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Соління</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">270<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">350 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Форшмак</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">280<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Паштет з чіабатою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">280<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">200 г</span></span></li>
+      </ul></div>
+      <div class="mc-panel" id="static-hot">
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Гарячі закуски</h3>
+      </div><ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Лаваш із сулугуні</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">270<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">250 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Долма</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">300<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Млинці з м’ясом і грибним соусом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">290<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Млинці з куркою, грибами й шпинатним соусом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">290<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Деруни з м’ясом, грибами і білим соусом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">290<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Овочі гриль</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">300<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Рапани у вершковому соусі з білими грибами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">450<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">250 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Мідії у вершковому соусі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">450<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Різото з морепродуктами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">470<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Хвости тигрових креветок із соусом sweet chili</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">420<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">10 шт.</span></span></li>
       </ul></div>
       <div class="mc-panel" id="static-italian">
       <div class="mc-panel-head"><h3 class="mc-cat-title">Італійська сторінка</h3>
-      <p class="mc-cat-sub">паста, різото й піца 32 см</p>
+      <p class="mc-cat-sub">паста й піца 32 см</p>
+      <figure class="mc-quote"><blockquote><p>«Одеса — це та сама Сицилія, тільки шкода, що ми не острів!»</p></blockquote><figcaption>Шарлотта Мойсеївна</figcaption></figure>
       </div><ul class="mc-items">
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Спагеті карбонара</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">140<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Спагеті аматричана</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">130<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Спагеті з овочами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Фарфале з вершково-шпинатним соусом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Пене з куркою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">135<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Фетучіні з лососем</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">190<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Лазанья</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">150<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">350 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Різото з морепродуктами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">190<span class="mc-cur">грн</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Спагеті карбонара</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">320<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">бекон, яйце, цибуля, вершки, пармезан, спагеті</span><span class="mc-weight">150/200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Спагеті з овочами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">310<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">баклажани, кабачки, болгарський перець, томати у власному соку, спагеті</span><span class="mc-weight">150/200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Фарфале з вершково-шпинатним соусом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">290<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150/200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Фетучіні з лососем</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">370<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150/200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Пене з куркою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">330<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150/200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Лазанья</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">350<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">соус болоньєзе, соус бешамель, твердий сир, пармезан</span><span class="mc-weight">350 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Ньокі з лісовими грибами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">350<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Піца «Маргарита»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">32 см</span></span></li>
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Піца «BBQ»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">160<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">32 см</span></span></li>
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Піца «Вегетаріанська»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">160<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">32 см</span></span></li>
@@ -626,27 +656,59 @@
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Піца «Фрутті ді маре»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">200<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">32 см</span></span></li>
       </ul></div>
       <div class="mc-panel" id="static-meat">
-      <div class="mc-panel-head"><h3 class="mc-cat-title">М’ясо й птиця</h3>
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Страви з м’яса</h3>
+      <figure class="mc-quote"><blockquote><p>«— Скажіть, а пиріжки у вас свіжі? — Ні, з м’ясом.»</p></blockquote><figcaption>Шарлотта Мойсеївна</figcaption></figure>
       </div><ul class="mc-items">
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Курча тапака</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">190<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">500 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Качина ніжка конфі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">140<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">під журавлинним соусом</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Медові крильця</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">140<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Медальйони з телятини</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">190<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">з гірчичним соусом</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Баранина з інжиром</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">180<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">і прованськими травами</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Гострі свинячі реберця</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">170<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">400 г</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Домашні ковбаски</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">160<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">із запеченою картоплею та сиром</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Медальйони з телятини</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">430<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">медальйони гриль із міксом зелені й печерицями, з гірчичним соусом</span><span class="mc-weight">200/150/30 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Баранина з інжиром і прованськими травами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">420<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">200/150 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Гострі свинячі реберця</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">370<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">400 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Медальйони зі свинини</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">380<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">із запеченою картоплею і соусом барбекю</span><span class="mc-weight">200/50/30 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Ковбаски по-домашньому</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">380<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">свинячі ковбаски із запеченою картоплею</span><span class="mc-weight">250/200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Шніцель з телятини з картопляним пюре</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">400<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">250/200 г</span></span></li>
+      </ul></div>
+      <div class="mc-panel" id="static-grill">
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Гриль-меню</h3>
+      <p class="mc-cat-sub">стейки — ціна за 100 г</p>
+      </div><ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Стейк Нью-Йорк</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">220<span class="mc-cur">грн</span><span class="mc-per">за 100 г</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Стейк рибай</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">220<span class="mc-cur">грн</span><span class="mc-per">за 100 г</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Каре яловичини</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">240<span class="mc-cur">грн</span><span class="mc-per">за 100 г</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Свинина на кісточці</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">180<span class="mc-cur">грн</span><span class="mc-per">за 100 г</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Стейк зі свинячої шиї</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">150<span class="mc-cur">грн</span><span class="mc-per">за 100 г</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Стейк мікс</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">370<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      </ul></div>
+      <div class="mc-panel" id="static-poultry">
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Страви з птиці</h3>
+      <figure class="mc-quote"><blockquote><p>«Я вважаю, що кожен чоловік, який себе поважає, має приїхати в Одесу й засмажити курочку.»</p></blockquote><figcaption>Шарлотта Мойсеївна</figcaption></figure>
+      </div><ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Курча табака</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">470<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">курка, часниковий соус</span><span class="mc-weight">500 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Курка в пармезані</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">300<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">куряче філе, запечене з грибами, вершками й пармезаном, з овочами</span><span class="mc-weight">230/100 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Курка на сковорідці</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">350<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">куряче м’ясо гриль із картоплею, болгарським перцем, грибами, цибулею і соусом барбекю</span><span class="mc-weight">200/200/30 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Курячий глобус з овочами і пюре</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">350<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">куряче філе, фаршироване овочами, з картопляним пюре і пікантним соусом</span><span class="mc-weight">250/150 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Медові крильця</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">380<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">запечені курячі крильця, обсмажені в гострому соусі</span><span class="mc-weight">350/50/50 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Тюфтельки з індички з картопляним пюре</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">290<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">250/150 г</span></span></li>
       </ul></div>
       <div class="mc-panel" id="static-fish">
-      <div class="mc-panel-head"><h3 class="mc-cat-title">Риба</h3>
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Страви з риби</h3>
+      <figure class="mc-quote"><blockquote><p>«В Одесі є два види риби — фарширована і вся решта.»</p></blockquote><figcaption>Шарлотта Мойсеївна</figcaption></figure>
       </div><ul class="mc-items">
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Судак під овочами та сиром</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">220<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Лосось зі шпинатним соусом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">250<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Запечена скумбрія</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">150<span class="mc-cur">грн</span></span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Короп у сметані</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">140<span class="mc-cur">грн</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Судак під овочами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">400<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">філе судака, запечене в духовці під овочами й сиром</span><span class="mc-weight">200/100/50 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Скумбрія запечена</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">400<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">з овочами</span><span class="mc-weight">250/100 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Короп у сметані</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">350<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">філе коропа, запечене в сметанному соусі, з овочами</span><span class="mc-weight">200/100 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Лосось зі шпинатним соусом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">490<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">смажене філе з вершково-шпинатним соусом</span><span class="mc-weight">200/70/70 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Сібас зі свіжими овочами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">390<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc">сібас, підсмажений на вершковому маслі, і свіжі овочі</span><span class="mc-weight">150/100 г</span></span></li>
+      </ul></div>
+      <div class="mc-panel" id="static-sides">
+      <div class="mc-panel-head"><h3 class="mc-cat-title">Гарніри</h3>
+      </div><ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Картопля по-домашньому</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">170<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">300 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Картопля відварна</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">100<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Печена картопля з прованськими травами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">120<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">200 г</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Картопля фрі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">180<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">150 г</span></span></li>
       </ul></div>
       <div class="mc-panel" id="static-patisserie">
       <div class="mc-panel-head"><h3 class="mc-cat-title">Кондитерська</h3>
-      <p class="mc-cat-sub">торти й пироги цілими — на замовлення, десерти — порційно</p>
+      <p class="mc-cat-sub">майже 30 видів тортів на замовлення, будь-який дизайн; десерти — порційно</p>
       </div><ul class="mc-items">
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Наполеон класичний</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">720<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">2 кг</span></span></li>
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Естергазі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">720<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">1,8 кг</span></span></li>

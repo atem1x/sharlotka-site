@@ -383,10 +383,11 @@
   }
   function hasTag(it, tag) { return it.tag === tag || (Array.isArray(it.tags) && it.tags.indexOf(tag) >= 0); }
 
-  function priceHtml(price, cur) {
+  function priceHtml(price, cur, per) {
     if (price === undefined || price === null || price === '') return '';
     var val = Array.isArray(price) ? price.join(' / ') : String(price);
-    return '<span class="mc-price">' + esc(val) + '<span class="mc-cur">' + esc(cur) + '</span></span>';
+    var perEl = per ? '<span class="mc-per">' + esc(per) + '</span>' : '';
+    return '<span class="mc-price">' + esc(val) + '<span class="mc-cur">' + esc(cur) + '</span>' + perEl + '</span>';
   }
 
   /* ---- Пошук: нормалізація, що зближує українське й російське письмо ---- */
@@ -432,7 +433,8 @@
     var badges = '';
     if (hasTag(it, 'praised')) badges += '<span class="badge badge--praised">' + icon('i-heart') + esc(t('badge.praised')) + '</span>';
     if (hasTag(it, 'veg')) badges += '<span class="badge badge--veg">' + icon('i-leaf') + esc(t('badge.veg')) + '</span>';
-    var name = pick(it.name), info = it.info ? pick(it.info) : '';
+    var name = pick(it.name), info = it.info ? pick(it.info) : '', desc = it.desc ? pick(it.desc) : '';
+    var weight = it.weight ? String(it.weight) : '';
     var alt = '';
     if (words && words.length && it.name) {
       var otherLang = lang === 'ru' ? 'uk' : 'ru';
@@ -444,9 +446,12 @@
       }
     }
     var infoEl = info ? '<span class="mc-info">' + hl(info, words) + '</span>' : '';
+    var descEl = desc ? '<span class="mc-desc">' + hl(desc, words) + '</span>' : '';
+    var weightEl = weight ? '<span class="mc-weight">' + esc(weight) + '</span>' : '';
+    var sub = (descEl || weightEl) ? '<span class="mc-sub">' + (descEl || '<span class="mc-desc"></span>') + weightEl + '</span>' : '';
     var meta = (infoEl || alt || badges) ? '<span class="mc-meta">' + infoEl + alt + badges + '</span>' : '';
-    var price = sp ? '<span class="mc-dots" aria-hidden="true"></span>' + priceHtml(it.price, cur) : '';
-    return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + '</span>' + meta + '</li>';
+    var price = sp ? '<span class="mc-dots" aria-hidden="true"></span>' + priceHtml(it.price, cur, it.per) : '';
+    return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + '</span>' + sub + meta + '</li>';
   }
 
   function renderMenu() {
@@ -460,16 +465,24 @@
 
     tabsEl.innerHTML = cats.map(function (c) {
       var sel = c._sid === activeTab;
-      return '<button class="mc-tab" type="button" role="tab" id="tab-' + c._sid + '" aria-controls="panel-' + c._sid + '" aria-selected="' + sel + '" tabindex="' + (sel ? '0' : '-1') + '" data-tab="' + c._sid + '">' + esc(pick(c.title)) + '</button>';
+      var n = (c.items || []).length;
+      return '<button class="mc-tab" type="button" role="tab" id="tab-' + c._sid + '" aria-controls="panel-' + c._sid + '" aria-selected="' + sel + '" tabindex="' + (sel ? '0' : '-1') + '" data-tab="' + c._sid + '">' + esc(pick(c.title)) +
+        (n ? '<span class="mc-tab-n" aria-hidden="true">' + n + '</span>' : '') + '</button>';
     }).join('');
 
-    panelsEl.innerHTML = cats.map(function (c) {
+    panelsEl.innerHTML = cats.map(function (c, i) {
       var sel = c._sid === activeTab;
       var sub = c.subtitle ? '<p class="mc-cat-sub">' + esc(pick(c.subtitle)) + '</p>' : '';
-      var note = c.note ? '<p class="mc-cat-note">' + esc(pick(c.note)) + '</p>' : '';
+      var quote = c.quote ? '<figure class="mc-quote"><blockquote><p>«' + esc(nb(pick(c.quote))) + '»</p></blockquote><figcaption>' + esc(t('menu.quoteBy')) + '</figcaption></figure>' : '';
+      var note = (!quote && c.note) ? '<p class="mc-cat-note">' + esc(pick(c.note)) + '</p>' : '';
+      var prev = cats[i - 1], next = cats[i + 1];
+      var pager = '<nav class="mc-pager" aria-label="' + esc(t('menu.pagerLabel')) + '">' +
+        (prev ? '<button class="mc-go mc-go--prev" type="button" data-go="' + prev._sid + '"><span class="mc-go-dir">' + esc(t('menu.prev')) + '</span><span class="mc-go-name">' + esc(pick(prev.title)) + '</span></button>' : '<span></span>') +
+        (next ? '<button class="mc-go mc-go--next" type="button" data-go="' + next._sid + '"><span class="mc-go-dir">' + esc(t('menu.next')) + '</span><span class="mc-go-name">' + esc(pick(next.title)) + '</span></button>' : '') +
+        '</nav>';
       return '<div class="mc-panel" role="tabpanel" id="panel-' + c._sid + '" aria-labelledby="tab-' + c._sid + '" tabindex="0"' + (sel ? '' : ' hidden') + '>' +
-        '<div class="mc-panel-head"><h3 class="mc-cat-title">' + esc(pick(c.title)) + '</h3>' + sub + note + '</div>' +
-        '<ul class="mc-items">' + (c.items || []).map(function (it) { return itemHtml(it, sp, cur, null); }).join('') + '</ul></div>';
+        '<div class="mc-panel-head"><h3 class="mc-cat-title">' + esc(pick(c.title)) + '</h3>' + sub + quote + note + '</div>' +
+        '<ul class="mc-items">' + (c.items || []).map(function (it) { return itemHtml(it, sp, cur, null); }).join('') + '</ul>' + pager + '</div>';
     }).join('');
 
     var note = $('.js-price-note');
@@ -493,7 +506,7 @@
   function queryWords() { return fold(menuState.q).split(' ').filter(function (w) { return w.length > 0; }).map(stem); }
   function itemHay(it, c) {
     var parts = [];
-    ['name', 'info'].forEach(function (f) { if (it[f]) parts.push(it[f].uk, it[f].ru); });
+    ['name', 'info', 'desc'].forEach(function (f) { if (it[f]) parts.push(it[f].uk, it[f].ru); });
     if (Array.isArray(it.keywords)) parts = parts.concat(it.keywords);
     if (c && c.title) parts.push(c.title.uk, c.title.ru);
     if (c && Array.isArray(c.keywords)) parts = parts.concat(c.keywords);
@@ -587,7 +600,7 @@
     if (!tabsEl) return;
     tabsEl.addEventListener('click', function (e) {
       var b = e.target.closest('.mc-tab');
-      if (b) selectTab(b.getAttribute('data-tab'), false);
+      if (b) { selectTab(b.getAttribute('data-tab'), false); scrollToMenuTop(); }
     });
     tabsEl.addEventListener('keydown', function (e) {
       var tabs = $$('.mc-tab', tabsEl);
@@ -605,6 +618,25 @@
     $$('[data-menu-tab]').forEach(function (a) {
       a.addEventListener('click', function () { selectTab(a.getAttribute('data-menu-tab'), false); });
     });
+    var panelsEl = $('#menu-panels');
+    if (panelsEl) panelsEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.mc-go') : null;
+      if (!b) return;
+      selectTab(b.getAttribute('data-go'), false);
+      scrollToMenuTop();
+    });
+  }
+  /* Після перемикання розділу — до початку сторінки меню, якщо ми вже прокрутили нижче */
+  function scrollToMenuTop() {
+    var panels = $('#menu-panels'), wrap = $('.mc-tabs-wrap');
+    if (!panels) return;
+    var stuck = wrap && window.getComputedStyle(wrap).position === 'sticky' ? wrap.offsetHeight : 0;
+    var off = headerOffset() + stuck + 6;
+    var top = panels.getBoundingClientRect().top;
+    if (top >= off) return;
+    var y = top + window.pageYOffset - off;
+    if (lenis) lenis.scrollTo(y, { duration: 0.8 });
+    else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }
 
   function initSearch() {
