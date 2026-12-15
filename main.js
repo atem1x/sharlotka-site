@@ -64,6 +64,14 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function headerOffset() { var h = $('.site-header'); return h ? h.offsetHeight + 8 : 80; }
   function onLang(fn) { langHooks.push(fn); }
+  /* Посилання в WhatsApp кафе з готовим текстом повідомлення */
+  function waLink(text) {
+    var num = String((CFG.messengers && CFG.messengers.whatsapp) || PHONE.tel || '').replace(/\D/g, '');
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+  }
+  function waIcon(text, label) {
+    return '<a class="mc-wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + icon('i-wa') + '</a>';
+  }
   function icon(id) { return '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function hash(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h >>> 0); }
 
@@ -429,7 +437,7 @@
     return out + (open ? '</mark>' : '');
   }
 
-  function itemHtml(it, sp, cur, words) {
+  function itemHtml(it, sp, cur, words, noWa) {
     var badges = '';
     if (hasTag(it, 'praised')) badges += '<span class="badge badge--praised">' + icon('i-heart') + esc(t('badge.praised')) + '</span>';
     if (hasTag(it, 'veg')) badges += '<span class="badge badge--veg">' + icon('i-leaf') + esc(t('badge.veg')) + '</span>';
@@ -456,11 +464,12 @@
     var price = noPrice
       ? (amount ? '<span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">' + esc(amount) + '</span>' : '')
       : (sp ? '<span class="mc-dots" aria-hidden="true"></span>' + priceHtml(it.price, cur, it.per) : '');
-    return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + '</span>' + sub + meta + '</li>';
+    var wa = noWa ? '' : waIcon(fill(t('wa.item'), { name: name }), fill(t('wa.itemLabel'), { name: name }));
+    return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + wa + '</span>' + sub + meta + '</li>';
   }
 
   /* Підзаголовки всередині розділу: { group: {uk, ru}, quote? } у списку items. */
-  function panelBody(items, sp, cur) {
+  function panelBody(items, sp, cur, noWa) {
     var html = '', open = false;
     items.forEach(function (it) {
       if (!it) return;
@@ -472,9 +481,16 @@
       }
       if (!it.name) return;
       if (!open) { html += '<ul class="mc-items">'; open = true; }
-      html += itemHtml(it, sp, cur, null);
+      html += itemHtml(it, sp, cur, null, noWa);
     });
     return html + (open ? '</ul>' : '');
+  }
+
+  /* Кнопка «Обговорити замовлення в WhatsApp» під кожним розділом меню */
+  function waCta(c) {
+    var cake = c.id === 'patisserie';
+    return '<p class="mc-wa-cta"><a class="btn btn--sm btn--ink-outline" href="' + esc(waLink(t(cake ? 'wa.cake' : 'wa.order'))) + '" target="_blank" rel="noopener">' +
+      icon('i-wa') + '<span>' + esc(t('wa.btn')) + '</span></a></p>';
   }
 
   function renderMenu() {
@@ -506,7 +522,7 @@
         '</nav>';
       return '<div class="mc-panel" role="tabpanel" id="panel-' + c._sid + '" aria-labelledby="tab-' + c._sid + '" tabindex="0"' + (sel ? '' : ' hidden') + '>' +
         '<div class="mc-panel-head"><h3 class="mc-cat-title">' + esc(pick(c.title)) + '</h3>' + sub + quote + note + ask + '</div>' +
-        panelBody(c.items || [], sp, cur) + pager + '</div>';
+        panelBody(c.items || [], sp, cur, c.id === 'drinks') + waCta(c) + pager + '</div>';
     }).join('');
 
     $$('.js-price-note').forEach(function (el) { el.textContent = priceNote(); });
@@ -562,7 +578,7 @@
       if (!items.length) return;
       n += items.length;
       html += '<section class="mc-group" aria-labelledby="mg-' + c._sid + '"><h3 class="mc-group-title" id="mg-' + c._sid + '">' + hl(pick(c.title), words) + '</h3>' +
-        '<ul class="mc-items">' + items.map(function (it) { return itemHtml(it, sp, cur, words); }).join('') + '</ul></section>';
+        '<ul class="mc-items">' + items.map(function (it) { return itemHtml(it, sp, cur, words, c.id === 'drinks'); }).join('') + '</ul></section>';
     });
     if (!n) {
       html = '<div class="mc-empty"><p class="mc-empty-text">' + esc(t('menu.empty')) + '</p><div class="mc-empty-actions">' +
@@ -1319,12 +1335,17 @@
     }
     function catHtml(c, i) {
       var cur = pick((window.MENU_DATA || {}).currency) || 'грн';
+      var grp = '';
       var rows = c.items.map(function (it) {
-        if (it.group) return '<li class="banq-group"><span>' + esc(pick(it.group)) + '</span></li>';
+        if (it.group) { grp = pick(it.group); return '<li class="banq-group"><span>' + esc(pick(it.group)) + '</span></li>'; }
+        var nm = pick(it.name);
+        /* «З капустою» у групі «Слойки» → «Слойки з капустою» */
+        var full = (grp && /^(з|зі|із|с|со)\s/i.test(nm)) ? grp + ' ' + nm.charAt(0).toLowerCase() + nm.slice(1) : nm;
+        var wa = waIcon(fill(t('wa.itemBanq'), { name: full }), fill(t('wa.itemLabel'), { name: full }));
         var price = showPrices() ? priceHtml(it.price, cur) : '';
         var desc = it.desc ? '<span class="mc-desc">' + esc(pick(it.desc)) + '</span>' : '<span class="mc-desc"></span>';
         return '<li class="mc-item banq-item"><div class="mc-line"><span class="mc-name">' + esc(nb(pick(it.name))) + '</span>' +
-          '<span class="mc-dots" aria-hidden="true"></span>' + price + '</div>' +
+          '<span class="mc-dots" aria-hidden="true"></span>' + price + wa + '</div>' +
           '<div class="mc-sub">' + desc + '<span class="mc-weight">' + esc(amount(it.w)) + '</span></div></li>';
       }).join('');
       return '<section class="banq-cat' + (c.id === active ? ' is-active' : '') + '" id="banq-' + esc(c.id) + '" role="tabpanel" aria-labelledby="banq-tab-' + esc(c.id) + '">' +
@@ -1342,6 +1363,8 @@
       cats.forEach(function (c, i) { ((c.id === 'cold' || c.id === 'sweet') ? left : right).push(html[i]); });
       if (!left.length || !right.length) { left = html.slice(0, Math.ceil(html.length / 2)); right = html.slice(left.length); }
       colsEl.innerHTML = '<div class="banq-col">' + left.join('') + '</div><div class="banq-col">' + right.join('') + '</div>';
+      var bw = $('.banq-wa', wrap);
+      if (bw) bw.setAttribute('href', waLink(t('wa.banq')));
     }
     function select(id, focus) {
       active = id;

@@ -823,6 +823,20 @@ html:not(.js) .js-copy { display: none; }
 .mc-per { margin-left: 5px; font: italic 400 .8rem/1 var(--f-body); color: var(--ink-3); letter-spacing: 0; }
 .mc-item:hover .mc-dots { border-bottom-color: rgba(42, 26, 18, .5); }
 
+/* Замовлення страви в WhatsApp: маленька кругла іконка в кінці рядка */
+.mc-wa {
+  flex: none; align-self: center; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: auto;
+  border: 1px solid rgba(47, 125, 82, .35); border-radius: 50%; color: #2f7d52; background: rgba(47, 125, 82, .06);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.mc-wa .ico { width: 16px; height: 16px; }
+.mc-wa:hover { background: #2f7d52; border-color: #2f7d52; color: #fff; }
+.mc-wa:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
+.mc-dots + .mc-price + .mc-wa, .mc-dots + .mc-amount + .mc-wa { margin-left: 2px; }
+.mc-wa-cta { margin: 22px 0 4px; text-align: center; }
+.mc-wa-cta .btn .ico, .banq-wa .ico { color: #2f7d52; }
+.mc-wa-cta .btn:hover .ico, .banq-wa:hover .ico { color: inherit; }
+
 /* Цитата Шарлотти Мойсеївни під назвою розділу */
 .mc-quote { max-width: 34em; margin: 14px auto 0; }
 .mc-quote blockquote p { font: 400 clamp(1.3rem, 2.6vw, 1.6rem)/1.25 var(--f-hand); color: var(--sepia-ink); text-wrap: balance; }
