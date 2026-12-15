@@ -775,11 +775,13 @@ html:not(.js) .js-copy { display: none; }
 .mc-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper-3); }
 
 .price-note {
-  display: flex; justify-content: center; align-items: center; gap: 8px; text-align: center;
-  margin: 18px auto 34px; max-width: 40em;
-  font: italic 400 .95rem/1.45 var(--f-body); color: var(--ink-3);
+  display: flex; justify-content: center; align-items: center; gap: 10px; text-align: center;
+  margin: 6px auto 26px; max-width: 34em; padding: 10px 18px;
+  font: italic 500 .98rem/1.45 var(--f-body); color: var(--ink-2);
+  background: var(--paper-3); border: 1px solid rgba(158, 100, 38, .45); border-left: 3px solid var(--cherry); border-radius: 4px;
 }
-.price-note .ico { color: var(--sepia); }
+.price-note .ico { color: var(--cherry); flex: none; }
+.price-note--banq { margin: 4px auto 22px; }
 @media (max-width: 699px) {
   .price-note { display: block; }
   .price-note .ico { margin: -.2em .35em 0 0; }

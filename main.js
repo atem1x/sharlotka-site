@@ -509,10 +509,8 @@
         panelBody(c.items || [], sp, cur) + pager + '</div>';
     }).join('');
 
-    var note = $('.js-price-note');
-    if (note) note.textContent = priceNote();
-    var noteWrap = $('.price-note');
-    if (noteWrap) noteWrap.hidden = !sp;
+    $$('.js-price-note').forEach(function (el) { el.textContent = priceNote(); });
+    $$('.price-note').forEach(function (el) { el.hidden = !sp; });
     renderResults(false);
   }
 
