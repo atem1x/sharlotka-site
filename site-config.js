@@ -66,7 +66,7 @@ window.SITE_CONFIG = {
    *   telegram: ім'я користувача без @, напр. "sharlotka_cafe"
    * Вписуйте лише ті месенджери, які справді підключені до номера кафе. */
   messengers: {
-    whatsapp: "",
+    whatsapp: "380679255862",   // головна кнопка бронювання «Надіслати в WhatsApp»
     viber: "",
     telegram: ""
   },

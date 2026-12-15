@@ -1404,7 +1404,11 @@
     var msgWrap = $('.bk-msgs', wrap), msgBtns = $('.bk-msg-btns', wrap);
     var msgs = [];
     function digits(s) { return String(s || '').replace(/\D/g, ''); }
-    if (M.whatsapp && digits(M.whatsapp)) msgs.push({ label: 'WhatsApp', prefill: true, href: function (txt) { return 'https://wa.me/' + digits(M.whatsapp) + '?text=' + encodeURIComponent(txt); } });
+    // WhatsApp — головна кнопка бронювання (.bk-wa); номер із конфігу, інакше — телефон кафе
+    var waBtn = $('.bk-wa', wrap);
+    var waNum = digits(M.whatsapp) || digits(PHONE.tel);
+    function waHref(txt) { return 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(txt); }
+    if (waBtn) waBtn.addEventListener('click', function () { waBtn.setAttribute('href', waHref(compose())); });
     if (M.viber && digits(M.viber)) msgs.push({ label: 'Viber', href: function () { return 'viber://chat?number=' + encodeURIComponent('+' + digits(M.viber)); } });
     if (M.telegram && String(M.telegram).replace(/^@/, '').trim()) msgs.push({ label: 'Telegram', href: function () { return 'https://t.me/' + encodeURIComponent(String(M.telegram).replace(/^@/, '').trim()); } });
     if (msgs.length && msgWrap && msgBtns) {
@@ -1437,6 +1441,7 @@
       // на екрані — з нерозривними пробілами («14 жовтня», «о 19:00»), копіюється — звичайний текст
       noteEl.textContent = nb(txt).replace(/(\d) (?=\S)/g, '$1' + String.fromCharCode(160));
       msgs.forEach(function (m) { m.el.setAttribute('href', m.href(txt)); });
+      if (waBtn) waBtn.setAttribute('href', waHref(txt));
       if (hint) hint.textContent = hintKey ? t(hintKey) : '';
     }
 
