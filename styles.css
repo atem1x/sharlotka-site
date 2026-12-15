@@ -1325,7 +1325,7 @@ html.js .stack-help { display: block; }
 .pick-clear:hover { opacity: 1; }
 .dock.is-away ~ .pick-bar { bottom: calc(14px + env(safe-area-inset-bottom)); }
 body.has-picks .toast { bottom: calc(196px + env(safe-area-inset-bottom)); }
-@media (min-width: 900px) { .pick-bar { bottom: 24px; } body.has-picks .toast { bottom: 140px; } }
+@media (min-width: 900px) { .pick-bar { bottom: 24px; } .pick-sum { padding: 7px 16px; font-size: .95rem; } body.has-picks .toast { bottom: 150px; } }
 
 /* =====================================================================
    ВУЗЬКІ ЕКРАНИ, ПЕРЕНОСИ, ДРІБНІ ВИПРАВЛЕННЯ
