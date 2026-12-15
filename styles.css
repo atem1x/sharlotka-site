@@ -808,6 +808,16 @@ html:not(.js) .js-copy { display: none; }
   flex: none; white-space: nowrap; font: 600 .72rem/1.5 var(--f-ui); letter-spacing: .06em;
   font-variant-numeric: tabular-nums; color: var(--sepia-ink);
 }
+/* Кондитерська без цін: вага/кількість на місці ціни + рядок «уточнюйте за телефоном» */
+.mc-amount { font: italic 600 1.02rem/1 var(--f-display); white-space: nowrap; color: var(--sepia-ink); font-variant-numeric: tabular-nums; }
+.mc-ask {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 34em; margin: 14px auto 0; padding: 8px 16px;
+  border: 1px dashed rgba(42, 26, 18, .3); border-radius: 999px;
+  font: italic 400 .95rem/1.4 var(--f-body); color: var(--ink-2, var(--ink)); text-align: left;
+}
+.mc-ask .ico { flex: none; width: 16px; height: 16px; color: var(--cherry, currentColor); }
+.mc-ask a { font-style: normal; font-weight: 600; color: inherit; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .mc-ask { border-radius: 14px; } }
 .mc-per { margin-left: 5px; font: italic 400 .8rem/1 var(--f-body); color: var(--ink-3); letter-spacing: 0; }
 .mc-item:hover .mc-dots { border-bottom-color: rgba(42, 26, 18, .5); }
 

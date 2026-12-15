@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&amp;family=Marck+Script&amp;family=Montserrat:wght@500..700&amp;family=Playfair+Display:ital,wght@0,400;1,400..800&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/full/house-garden.jpg" imagesrcset="assets/img/thumb/house-garden.jpg 720w, assets/img/full/house-garden.jpg 1280w" imagesizes="(min-width: 1000px) 580px, 90vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261215d">
+<link rel="stylesheet" href="styles.css?v=20261215e">
 <script>
   /* Прогресивне покращення: стани «до анімації» вмикаються лише з JS.
      Страховки: якщо main.js не завантажився за 3 с або сторінка не малюється
@@ -106,10 +106,10 @@
 </script>
 <!-- Спершу власні скрипти (тексти, меню, налаштування, логіка), потім бібліотеки анімацій з CDN:
      так мова, меню й статус оживають, не чекаючи на сторонні сервери. -->
-<script src="i18n.js?v=20261215d" defer></script>
-<script src="menu-data.js?v=20261215d" defer></script>
-<script src="site-config.js?v=20261215d" defer></script>
-<script src="main.js?v=20261215d" defer></script>
+<script src="i18n.js?v=20261215e" defer></script>
+<script src="menu-data.js?v=20261215e" defer></script>
+<script src="site-config.js?v=20261215e" defer></script>
+<script src="main.js?v=20261215e" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
@@ -453,7 +453,7 @@
         </ol>
         <div class="row-ctas" data-reveal>
           <a class="btn btn--cherry" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="pat.cta">Замовити торт</span></a>
-          <a class="link-arrow" href="#menu" data-menu-tab="patisserie"><span data-i18n="pat.toMenu">Торти й ціни в меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="#menu" data-menu-tab="patisserie"><span data-i18n="pat.toMenu">Торти й десерти в меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="note note--pat hand" data-reveal>
           <span data-i18n="pat.note">Про дієту поговоримо завтра. Сьогодні — шматочок наполеона.</span>
@@ -746,17 +746,59 @@
       </div>
       <div class="mc-panel" id="static-patisserie">
       <div class="mc-panel-head"><h3 class="mc-cat-title">Кондитерська</h3>
-      <p class="mc-cat-sub">майже 30 видів тортів на замовлення, будь-який дизайн; десерти — порційно</p>
+      <p class="mc-cat-sub">майже 30 видів тортів на замовлення, будь-який дизайн; десерти — порційно</p>
+      <p class="mc-ask"><span>Ціни на торти й десерти часто змінюються, тож уточнюйте їх за телефоном: <a href="tel:+380679255862">+380 67 925 58 62</a></span></p>
       </div>
+      <div class="mc-subhead"><h4 class="mc-subtitle">Торти</h4></div>
       <ul class="mc-items">
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Наполеон класичний</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">720<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">2 кг</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Естергазі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">720<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">1,8 кг</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Захер»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">650<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">1,8 кг</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Чизкейк «Нью-Йорк»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">650<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">1,5 кг</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Цариця Естер»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">550<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">маковий бісквіт без борошна, 1,8 кг</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Закритий американський пиріг із вишнею</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">520<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">1,8 кг</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Яблучний штрудель</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">50<span class="mc-cur">грн</span></span></span><span class="mc-meta"><span class="mc-info">з ванільним соусом</span></span></li>
-      <li class="mc-item"><span class="mc-line"><span class="mc-name">Тістечко «Павлова»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">45<span class="mc-cur">грн</span></span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Наполеон класичний</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">листкові коржі, заварний крем</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Шоколадний наполеон</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">листкові коржі з какао, шоколадний заварний крем</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Естерхазі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">мигдальні коржі з корицею, заварний масляний крем з яскраво вираженим смаком коньяку</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Рафаелло</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,2 кг</span></span><span class="mc-sub"><span class="mc-desc">безе, вершки, згущене молоко, горіхи</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Тірамісу</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 кг</span></span><span class="mc-sub"><span class="mc-desc">на основі крем-сиру маскарпоне, палички савоярді</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Бейліз»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">бісквіт, суфле на основі білого бельгійського шоколаду й вершків з додаванням «Бейліза», прошарок чорного ганашу</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Морквяний торт</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2,5 кг</span></span><span class="mc-sub"><span class="mc-desc">соковитий морквяний бісквіт з родзинками, горіхами і вершковим кремом</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Захер»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">класичний австрійський торт: шоколадний бісквіт з горіхами, просочений абрикосовим джемом</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Шоколадний шифон</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">соковитий шоколадний пористий бісквіт, крем праліне з вишнею</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Шоколадне серце</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,2 кг</span></span><span class="mc-sub"><span class="mc-desc">вершки, чорний шоколад, савоярді, кава</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Гараш»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 кг</span></span><span class="mc-sub"><span class="mc-desc">горіхові коржі без борошна, шоколадний ганаш</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Київський торт</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">безе з фундуком, бісквіт, зволожений кавою, і масляний крем з какао</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Жіночі примхи»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">три види бісквіта (мак, горіх, курага), вершковий крем, шоколадний ганаш</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Снікерс»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">соковитий шоколадний пористий бісквіт, крем праліне, карамель, грильяжний солоний арахіс, шоколадний ганаш</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Чізкейк «Нью-Йорк»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,5 кг</span></span><span class="mc-sub"><span class="mc-desc">крекерна основа з кокосом, крем-сир</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Чізкейк з вишнею</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,5 кг</span></span><span class="mc-sub"><span class="mc-desc">крекерна основа з кокосом, крем-сир, вишневе конфі</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Карамельний чізкейк</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,5 кг</span></span><span class="mc-sub"><span class="mc-desc">крекерна основа з кокосом, крем-сир, солона карамель</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Шарлатан»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">шоколадне пісочне тісто, сирно-ванільна запіканка з корицею</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Лимонний торт</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,7 кг</span></span><span class="mc-sub"><span class="mc-desc">лимонний бісквіт, просочений цукровим сиропом, крем-пломбір з лимонним фрешем</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Цариця Естер»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">маковий бісквіт без борошна, ванільний крем-пломбір</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Маківка»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2,5 кг</span></span><span class="mc-sub"><span class="mc-desc">масляний маковий бісквіт, сметанний крем і шоколадний ганаш</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Монастирська хата</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 кг</span></span><span class="mc-sub"><span class="mc-desc">листкові трубочки з вишнею, сметанний крем</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Йогуртовий торт</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span><span class="mc-sub"><span class="mc-desc">бісквітна основа, вершково-йогуртовий мус з чорницею</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Торт «Жозефіна»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">бісквітна основа, профітролі з шоколадним заварним кремом, вершково-карамельний мус</span></span></li>
+      </ul>
+      <div class="mc-subhead"><h4 class="mc-subtitle">Тістечка</h4></div>
+      <ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Профітролі</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span><span class="mc-sub"><span class="mc-desc">заварний класичний крем з коньяком</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Сент-Ев</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span><span class="mc-sub"><span class="mc-desc">сухі мигдальні коржі, заварний масляний крем з коньяком</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Павлова</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span><span class="mc-sub"><span class="mc-desc">крем муслін, свіжі фрукти</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Тістечко «Картопля»</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Пісочна корзинка</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span><span class="mc-sub"><span class="mc-desc">з карамеллю і горіхами</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Шоколадна корзинка</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span><span class="mc-sub"><span class="mc-desc">з білим ганашем і вишнею</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Яблучний штрудель</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 порц.</span></span><span class="mc-sub"><span class="mc-desc">з ванільним соусом</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Трюфельне тістечко</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span><span class="mc-sub"><span class="mc-desc">на основі дитячого харчування</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Крем-брюле</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 порц.</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Панна-котта</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 порц.</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Капкейки з вершковим кремом</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Желе</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 порц.</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Безе з маком</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Безе з горіхами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1 шт</span></span></li>
+      </ul>
+      <div class="mc-subhead"><h4 class="mc-subtitle">Пироги</h4></div>
+      <ul class="mc-items">
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Закритий американський пиріг з вишнею</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">1,8 кг</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Пиріг зі шпинатом і бринзою</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">листкове тісто, шпинат, бринза, цибуля, часник, вершки</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Пиріг з куркою і грибами</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">листкове тісто, курка, цибуля, гриби, вершки</span></span></li>
+      <li class="mc-item"><span class="mc-line"><span class="mc-name">Пиріг з сиром і зеленню</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">2 кг</span></span><span class="mc-sub"><span class="mc-desc">листкове тісто, сир, кріп, зелена цибуля</span></span></li>
       </ul>
       </div>
       <div class="mc-panel" id="static-drinks">

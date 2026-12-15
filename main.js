@@ -435,6 +435,9 @@
     if (hasTag(it, 'veg')) badges += '<span class="badge badge--veg">' + icon('i-leaf') + esc(t('badge.veg')) + '</span>';
     var name = pick(it.name), info = it.info ? pick(it.info) : '', desc = it.desc ? pick(it.desc) : '';
     var weight = it.weight ? String(it.weight) : '';
+    var noPrice = it.price === undefined || it.price === null || it.price === '';
+    var amount = '';
+    if (noPrice && weight) { amount = weight; weight = ''; }   /* без ціни: вага/кількість праворуч замість ціни */
     var alt = '';
     if (words && words.length && it.name) {
       var otherLang = lang === 'ru' ? 'uk' : 'ru';
@@ -450,7 +453,9 @@
     var weightEl = weight ? '<span class="mc-weight">' + esc(weight) + '</span>' : '';
     var sub = (descEl || weightEl) ? '<span class="mc-sub">' + (descEl || '<span class="mc-desc"></span>') + weightEl + '</span>' : '';
     var meta = (infoEl || alt || badges) ? '<span class="mc-meta">' + infoEl + alt + badges + '</span>' : '';
-    var price = sp ? '<span class="mc-dots" aria-hidden="true"></span>' + priceHtml(it.price, cur, it.per) : '';
+    var price = noPrice
+      ? (amount ? '<span class="mc-dots" aria-hidden="true"></span><span class="mc-amount">' + esc(amount) + '</span>' : '')
+      : (sp ? '<span class="mc-dots" aria-hidden="true"></span>' + priceHtml(it.price, cur, it.per) : '');
     return '<li class="mc-item"><span class="mc-line"><span class="mc-name">' + hl(name, words) + '</span>' + price + '</span>' + sub + meta + '</li>';
   }
 
@@ -493,13 +498,14 @@
       var sub = c.subtitle ? '<p class="mc-cat-sub">' + esc(pick(c.subtitle)) + '</p>' : '';
       var quote = c.quote ? '<figure class="mc-quote"><blockquote><p>«' + esc(nb(pick(c.quote))) + '»</p></blockquote><figcaption>' + esc(t('menu.quoteBy')) + '</figcaption></figure>' : '';
       var note = (!quote && c.note) ? '<p class="mc-cat-note">' + esc(pick(c.note)) + '</p>' : '';
+      var ask = c.priceAsk ? '<p class="mc-ask">' + icon('i-phone') + '<span>' + esc(pick(c.priceAsk)) + ': <a href="tel:' + esc(PHONE.tel) + '">' + esc(PHONE.display) + '</a></span></p>' : '';
       var prev = cats[i - 1], next = cats[i + 1];
       var pager = '<nav class="mc-pager" aria-label="' + esc(t('menu.pagerLabel')) + '">' +
         (prev ? '<button class="mc-go mc-go--prev" type="button" data-go="' + prev._sid + '"><span class="mc-go-dir">' + esc(t('menu.prev')) + '</span><span class="mc-go-name">' + esc(pick(prev.title)) + '</span></button>' : '<span></span>') +
         (next ? '<button class="mc-go mc-go--next" type="button" data-go="' + next._sid + '"><span class="mc-go-dir">' + esc(t('menu.next')) + '</span><span class="mc-go-name">' + esc(pick(next.title)) + '</span></button>' : '') +
         '</nav>';
       return '<div class="mc-panel" role="tabpanel" id="panel-' + c._sid + '" aria-labelledby="tab-' + c._sid + '" tabindex="0"' + (sel ? '' : ' hidden') + '>' +
-        '<div class="mc-panel-head"><h3 class="mc-cat-title">' + esc(pick(c.title)) + '</h3>' + sub + quote + note + '</div>' +
+        '<div class="mc-panel-head"><h3 class="mc-cat-title">' + esc(pick(c.title)) + '</h3>' + sub + quote + note + ask + '</div>' +
         panelBody(c.items || [], sp, cur) + pager + '</div>';
     }).join('');
 
