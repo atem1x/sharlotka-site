@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&amp;family=Marck+Script&amp;family=Montserrat:wght@500..700&amp;family=Playfair+Display:ital,wght@0,400;1,400..800&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/full/house-garden.jpg" imagesrcset="assets/img/thumb/house-garden.jpg 720w, assets/img/full/house-garden.jpg 1280w" imagesizes="(min-width: 1000px) 580px, 90vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261215y">
+<link rel="stylesheet" href="styles.css?v=20261216a">
 <script>
   /* Прогресивне покращення: стани «до анімації» вмикаються лише з JS.
      Страховки: якщо main.js не завантажився за 3 с або сторінка не малюється
@@ -106,10 +106,10 @@
 </script>
 <!-- Спершу власні скрипти (тексти, меню, налаштування, логіка), потім бібліотеки анімацій з CDN:
      так мова, меню й статус оживають, не чекаючи на сторонні сервери. -->
-<script src="i18n.js?v=20261215y" defer></script>
-<script src="menu-data.js?v=20261215y" defer></script>
-<script src="site-config.js?v=20261215y" defer></script>
-<script src="main.js?v=20261215y" defer></script>
+<script src="i18n.js?v=20261216a" defer></script>
+<script src="menu-data.js?v=20261216a" defer></script>
+<script src="site-config.js?v=20261216a" defer></script>
+<script src="main.js?v=20261216a" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
@@ -198,7 +198,7 @@
 <!-- ======================= ШАПКА ======================= -->
 <header class="site-header" id="top-bar">
   <div class="header-inner">
-    <a class="brand" href="#top" aria-label="Кафе «Шарлотка» — на початок" data-i18n-attr="aria-label:ui.home">
+    <a class="brand" href="#top" aria-label="Кафе «Шарлотка», на початок" data-i18n-attr="aria-label:ui.home">
       <svg class="brand-logo" viewBox="0 0 300 120" aria-hidden="true" focusable="false">
         <use class="brand-frame" href="#logo-frame"/>
         <use class="brand-text" href="#logo-text"/>
@@ -207,13 +207,13 @@
 
     <nav class="main-nav" aria-label="Розділи" data-i18n-attr="aria-label:nav.label">
       <ul>
-        <li><a href="#letter"><span class="nav-num" aria-hidden="true">I</span><span data-i18n="nav.letter">Лист</span></a></li>
-        <li><a href="#signature"><span class="nav-num" aria-hidden="true">II</span><span data-i18n="nav.signature">Життя «Шарлотки»</span></a></li>
-        <li><a href="#menu"><span class="nav-num" aria-hidden="true">III</span><span data-i18n="nav.menu">Меню</span></a></li>
-        <li><a href="#celebrations"><span class="nav-num" aria-hidden="true">IV</span><span data-i18n="nav.celebrations">Свята</span></a></li>
-        <li><a href="#home"><span class="nav-num" aria-hidden="true">V</span><span data-i18n="nav.home">Дім</span></a></li>
-        <li><a href="#reviews"><span class="nav-num" aria-hidden="true">VI</span><span data-i18n="nav.reviews">Відгуки</span></a></li>
-        <li><a href="#contacts"><span class="nav-num" aria-hidden="true">VII</span><span data-i18n="nav.contacts">Контакти</span></a></li>
+        <li><a href="#letter"><span data-i18n="nav.letter">Лист</span></a></li>
+        <li><a href="#signature"><span data-i18n="nav.signature">Життя «Шарлотки»</span></a></li>
+        <li><a href="#menu"><span data-i18n="nav.menu">Меню</span></a></li>
+        <li><a href="#celebrations"><span data-i18n="nav.celebrations">Свята</span></a></li>
+        <li><a href="#home"><span data-i18n="nav.home">Дім</span></a></li>
+        <li><a href="#reviews"><span data-i18n="nav.reviews">Відгуки</span></a></li>
+        <li><a href="#contacts"><span data-i18n="nav.contacts">Контакти</span></a></li>
       </ul>
     </nav>
 
@@ -246,18 +246,18 @@
       </button>
     </div>
     <ol class="toc-list">
-      <li><a href="#letter"><span class="toc-num" aria-hidden="true">I</span><span class="toc-name" data-i18n="toc.letter">Лист від господині</span><span class="toc-dots" aria-hidden="true"></span></a></li>
-      <li><a href="#signature"><span class="toc-num" aria-hidden="true">II</span><span class="toc-name" data-i18n="toc.signature">Життя «Шарлотки»</span><span class="toc-dots" aria-hidden="true"></span></a></li>
-      <li><a href="#menu"><span class="toc-num" aria-hidden="true">III</span><span class="toc-name" data-i18n="toc.menu">Меню</span><span class="toc-dots" aria-hidden="true"></span></a></li>
-      <li><a href="#celebrations"><span class="toc-num" aria-hidden="true">IV</span><span class="toc-name" data-i18n="toc.celebrations">Свята</span><span class="toc-dots" aria-hidden="true"></span></a></li>
-      <li><a href="#home"><span class="toc-num" aria-hidden="true">V</span><span class="toc-name" data-i18n="toc.home">Дім і сад</span><span class="toc-dots" aria-hidden="true"></span></a></li>
-      <li><a href="#reviews"><span class="toc-num" aria-hidden="true">VI</span><span class="toc-name" data-i18n="toc.reviews">Гості про нас</span><span class="toc-dots" aria-hidden="true"></span></a></li>
-      <li><a href="#contacts"><span class="toc-num" aria-hidden="true">VII</span><span class="toc-name" data-i18n="toc.contacts">Як нас знайти</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#letter"><span class="toc-name" data-i18n="toc.letter">Лист від господині</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#signature"><span class="toc-name" data-i18n="toc.signature">Життя «Шарлотки»</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#menu"><span class="toc-name" data-i18n="toc.menu">Меню</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#celebrations"><span class="toc-name" data-i18n="toc.celebrations">Свята</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#home"><span class="toc-name" data-i18n="toc.home">Дім і сад</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#reviews"><span class="toc-name" data-i18n="toc.reviews">Гості про нас</span><span class="toc-dots" aria-hidden="true"></span></a></li>
+      <li><a href="#contacts"><span class="toc-name" data-i18n="toc.contacts">Як нас знайти</span><span class="toc-dots" aria-hidden="true"></span></a></li>
     </ol>
     <div class="toc-foot">
       <p class="status-chip js-status" data-state="info"><span class="status-dot" aria-hidden="true"></span><span class="status-text" data-i18n="status.static">Щодня 10:00–22:00</span></p>
       <a class="btn btn--cherry btn--block" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>+380 67 925 58 62</span></a>
-      <p class="toc-note hand" data-i18n="toc.note">Не загубіться між сторінками — я поруч. Ш. М.</p>
+      <p class="toc-note hand" data-i18n="toc.note">Не загубіться між сторінками, я поруч. Ш. М.</p>
     </div>
   </div>
 </div>
@@ -307,7 +307,7 @@
 
       <p class="hero-place"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="hero.place">смт Авангард · вул. Фруктова, 8</span></p>
 
-      <p class="hero-lead" data-i18n="hero.lead">Європейська та італійська кухня, торти з власної кондитерської — у дерев’яному будинку посеред саду, на західній околиці Одеси.</p>
+      <p class="hero-lead" data-i18n="hero.lead">Європейська та італійська кухня, торти з власної кондитерської, у дерев’яному будинку посеред саду, на західній околиці Одеси.</p>
 
       <p class="status-chip js-status" data-state="info"><span class="status-dot" aria-hidden="true"></span><span class="status-text" data-i18n="status.static">Щодня 10:00–22:00</span></p>
 
@@ -350,7 +350,7 @@
         <text class="pm-day" x="100" y="128" text-anchor="middle" data-i18n="hero.postmarkDay">ЩОДНЯ</text>
       </svg></div>
 
-      <a class="sticker" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D0%B0%D1%84%D0%B5+%D0%A8%D0%B0%D1%80%D0%BB%D0%BE%D1%82%D0%BA%D0%B0+%D0%90%D0%B2%D0%B0%D0%BD%D0%B3%D0%B0%D1%80%D0%B4" target="_blank" rel="noopener" aria-label="Рейтинг 4,6 з 5 у Google, понад 200 відгуків — відкрити в Google Maps" data-i18n-attr="aria-label:hero.stickerAria">
+      <a class="sticker" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D0%B0%D1%84%D0%B5+%D0%A8%D0%B0%D1%80%D0%BB%D0%BE%D1%82%D0%BA%D0%B0+%D0%90%D0%B2%D0%B0%D0%BD%D0%B3%D0%B0%D1%80%D0%B4" target="_blank" rel="noopener" aria-label="Рейтинг 4,6 з 5 у Google, понад 200 відгуків. Відкрити в Google Maps" data-i18n-attr="aria-label:hero.stickerAria">
         <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <defs><path id="st-ring" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs>
           <g class="st-rot">
@@ -364,13 +364,13 @@
       </a>
 
       <p class="note note--hero hand">
-        <span data-i18n="hero.note">Це мій дім. Заходьте — чайник уже гріється!</span>
+        <span data-i18n="hero.note">Це мій дім. Заходьте, чайник уже гріється!</span>
         <svg class="note-arrow" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><path class="draw" pathLength="1" d="M108 84C96 56 78 34 30 18"/><path class="draw" pathLength="1" d="M30 18l14-1M30 18l7 12"/></svg>
       </p>
     </div>
   </div>
 
-  <a class="scroll-cue" href="#letter"><span data-i18n="hero.scroll">Гортайте — далі смачніше</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="scroll-cue" href="#letter"><span data-i18n="hero.scroll">Гортайте, далі смачніше</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </section>
 
 <!-- Стрічка страв -->
@@ -385,16 +385,14 @@
 <!-- ======================= РОЗДІЛ I — ЛИСТ ======================= -->
 <section class="chapter chapter--letter" id="letter" aria-labelledby="ch1-title">
   <header class="chapter-head" data-reveal>
-    <p class="chapter-num"><span data-i18n="ch1.num">Розділ I</span></p>
     <h2 class="chapter-title" id="ch1-title" data-split data-i18n="ch1.title">Лист від господині</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-    <p class="chapter-sub" data-i18n="ch1.sub">у якому Шарлотта Мойсеївна вітається й просить нікуди не поспішати</p>
   </header>
 
   <div class="letter-stage">
     <figure class="polaroid polaroid--left" data-reveal>
       <div class="ph" data-photo><img src="assets/img/thumb/flour-heart.jpg" srcset="assets/img/thumb/flour-heart.jpg 720w, assets/img/full/flour-heart.jpg 1280w" sizes="(min-width: 1100px) 22vw, 70vw" width="1280" height="854" loading="lazy" decoding="async" alt="Руки місять тісто, поруч на борошні намальоване серце" data-i18n-attr="alt:alt.flourHeart"></div>
-      <figcaption class="hand" data-i18n="letter.pol1">Тісто з любов’ю — буквально</figcaption>
+      <figcaption class="hand" data-i18n="letter.pol1">Тісто з любов’ю, буквально</figcaption>
     </figure>
 
     <div class="envelope">
@@ -403,14 +401,14 @@
         <div class="letter-paper">
           <p class="letter-date hand" aria-hidden="true" data-i18n="letter.date">смт Авангард, Фруктова, 8</p>
           <p class="letter-greet hand" data-i18n="letter.greet">Здрастуйте, мої дорогі!</p>
-          <p class="letter-p letter-p--first" data-i18n="letter.p1">Нарешті ви в мене. А в мене — значить, удома.</p>
-          <p class="letter-p" data-i18n="letter.p2">Сідайте ближче до каміна й не поспішайте: тут вас ніхто не підганяє, навіть годинник. Торти ми печемо у власній кондитерській, а піца в нас — на всі тридцять два сантиметри щастя.</p>
+          <p class="letter-p letter-p--first" data-i18n="letter.p1">Нарешті ви в мене. А в мене, значить, удома.</p>
+          <p class="letter-p" data-i18n="letter.p2">Сідайте ближче до каміна й не поспішайте: тут вас ніхто не підганяє, навіть годинник. Торти ми печемо у власній кондитерській, а піца в нас на всі тридцять два сантиметри щастя.</p>
           <p class="letter-p" data-i18n="letter.p3">Прийшли «на хвилинку»? Ой, не смішіть мене. На хвилинку до мене ще ніхто не заходив.</p>
           <p class="letter-sign hand">
             <span data-i18n="letter.sign">Цілую, ваша Шарлотта Мойсеївна</span>
             <svg class="sign-swash" viewBox="0 0 320 30" aria-hidden="true" focusable="false"><path class="draw" pathLength="1" d="M4 18C60 4 120 26 170 14S270 2 316 16"/></svg>
           </p>
-          <p class="letter-ps" data-i18n="letter.ps">P.S. Свята — теж до мене. Ви тільки назвіть дату — торт я вже придумала.</p>
+          <p class="letter-ps" data-i18n="letter.ps">P.S. Свята теж до мене. Ви тільки назвіть дату, а торт я вже придумала.</p>
         </div>
       </article>
       <div class="env-front" aria-hidden="true">
@@ -422,7 +420,7 @@
 
     <figure class="polaroid polaroid--right" data-reveal>
       <div class="ph" data-photo><img src="assets/img/thumb/cake-slice.jpg" srcset="assets/img/thumb/cake-slice.jpg 720w, assets/img/full/cake-slice.jpg 960w" sizes="(min-width: 1100px) 22vw, 70vw" width="960" height="640" loading="lazy" decoding="async" alt="Шматочок наполеона з ягодами на білій тарілці, поруч букет троянд" data-i18n-attr="alt:alt.cakeSlice"></div>
-      <figcaption class="hand" data-i18n="letter.pol2">Шматочок наполеона — до чаю</figcaption>
+      <figcaption class="hand" data-i18n="letter.pol2">Шматочок наполеона до чаю</figcaption>
     </figure>
   </div>
 </section>
@@ -430,10 +428,8 @@
 <!-- ======================= РОЗДІЛ II — ФІРМОВЕ ======================= -->
 <section class="chapter chapter--signature" id="signature" aria-labelledby="ch2-title">
   <header class="chapter-head" data-reveal>
-    <p class="chapter-num"><span data-i18n="ch2.num">Розділ II</span></p>
     <h2 class="chapter-title" id="ch2-title" data-split data-i18n="ch2.title">Життя «Шарлотки»</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-    <p class="chapter-sub" data-i18n="ch2.sub">у якому ми печемо торти й трохи говоримо італійською</p>
   </header>
 
   <!-- II.1 Кондитерська -->
@@ -446,7 +442,7 @@
 
       <div class="pat-copy">
         <h3 class="sub-title" data-reveal><span class="initial">К</span><span data-i18n="pat.titleRest">ондитерська</span> <em data-i18n="pat.titleEm">Шарлотти Мойсеївни</em></h3>
-        <p class="body-l" data-reveal data-i18n="pat.text">Торти на замовлення — майже 30 видів і будь-який дизайн. Розкажіть, яким бачите свій торт, і ми спечемо саме його у власній кондитерській — для свята, для гостей або просто тому, що сьогодні вівторок.</p>
+        <p class="body-l" data-reveal data-i18n="pat.text">Торти на замовлення: майже 30 видів і будь-який дизайн. Розкажіть, яким бачите свій торт, і ми спечемо саме його у власній кондитерській. Для свята, для гостей або просто тому, що сьогодні вівторок.</p>
         <ol class="steps" data-reveal>
           <li><span class="steps-n">1</span><span data-i18n="pat.step1">Подзвоніть нам</span></li>
           <li><span class="steps-n">2</span><span data-i18n="pat.step2">Оберіть торт і вагу</span></li>
@@ -457,7 +453,7 @@
           <a class="link-arrow" href="#menu" data-menu-tab="patisserie"><span data-i18n="pat.toMenu">Торти й десерти в меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="note note--pat hand" data-reveal>
-          <span data-i18n="pat.note">Про дієту поговоримо завтра. Сьогодні — шматочок наполеона.</span>
+          <span data-i18n="pat.note">Про дієту поговоримо завтра. Сьогодні шматочок наполеона.</span>
           <svg class="note-arrow" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><path class="draw" pathLength="1" d="M10 10c30 4 60 22 80 62"/><path class="draw" pathLength="1" d="M90 72l-1-14M90 72l-12-6"/></svg>
         </p>
       </div>
@@ -496,7 +492,7 @@
     <div class="it-grid">
       <div class="it-copy">
         <h3 class="sub-title" data-reveal data-i18n-html="it.title">Піца та <em>паста</em></h3>
-        <p class="body-l" data-reveal data-i18n="it.text">Паста, лазанья, різото з морепродуктами й піца діаметром 32 сантиметри. Карбонару гості хвалять у відгуках — і ми з ними згодні.</p>
+        <p class="body-l" data-reveal data-i18n="it.text">Паста, лазанья, різото з морепродуктами й піца діаметром 32 сантиметри. Карбонару гості хвалять у відгуках, і ми з ними згодні.</p>
         <div class="it-lists" data-reveal>
           <div>
             <h4 class="mini-title" data-i18n="it.pizzaTitle">Піца</h4>
@@ -531,10 +527,8 @@
 <!-- ======================= РОЗДІЛ III — МЕНЮ ======================= -->
 <section class="chapter chapter--menu" id="menu" aria-labelledby="ch3-title">
   <header class="chapter-head" data-reveal>
-    <p class="chapter-num"><span data-i18n="ch3.num">Розділ III</span></p>
     <h2 class="chapter-title" id="ch3-title" data-split data-i18n="ch3.title">Меню</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-    <p class="chapter-sub" data-i18n="ch3.sub">у якому найскладніше — вибрати</p>
   </header>
 
   <div class="menu-card" data-reveal>
@@ -548,7 +542,7 @@
       <svg class="mc-logo" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><use href="#logo-frame"/><use href="#logo-text"/></svg>
     </div>
 
-    <p class="price-note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span class="js-price-note" data-i18n="menu.priceNote">Ціни та меню можуть змінюватися — актуальні уточнюйте за телефоном</span></p>
+    <p class="price-note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span class="js-price-note" data-i18n="menu.priceNote">Ціни та меню можуть змінюватися. Актуальні уточнюйте за телефоном</span></p>
 
     <!-- Пошук по меню (з JavaScript): шукає одразу українською й російською -->
     <div class="mc-search" role="search" hidden>
@@ -611,7 +605,7 @@
       </div>
       <div class="mc-panel" id="static-soups">
       <div class="mc-panel-head"><h3 class="mc-cat-title">Супи дня</h3>
-      <p class="mc-cat-sub">які сьогодні — запитайте в офіціанта</p>
+      <p class="mc-cat-sub">які сьогодні, запитайте в офіціанта</p>
       </div>
       <ul class="mc-items">
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Суп з фрикадельками</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">160<span class="mc-cur">грн</span></span></span><span class="mc-sub"><span class="mc-desc"></span><span class="mc-weight">400 г</span></span></li>
@@ -699,7 +693,7 @@
       </div>
       <div class="mc-panel" id="static-grill">
       <div class="mc-panel-head"><h3 class="mc-cat-title">Гриль-меню</h3>
-      <p class="mc-cat-sub">стейки — ціна за 100 г</p>
+      <p class="mc-cat-sub">стейки, ціна за 100 г</p>
       </div>
       <ul class="mc-items">
       <li class="mc-item"><span class="mc-line"><span class="mc-name">Стейк Нью-Йорк</span><span class="mc-dots" aria-hidden="true"></span><span class="mc-price">220<span class="mc-cur">грн</span><span class="mc-per">за 100 г</span></span></span></li>
@@ -747,7 +741,7 @@
       </div>
       <div class="mc-panel" id="static-patisserie">
       <div class="mc-panel-head"><h3 class="mc-cat-title">Кондитерська</h3>
-      <p class="mc-cat-sub">майже 30 видів тортів на замовлення, будь-який дизайн; десерти — порційно</p>
+      <p class="mc-cat-sub">майже 30 видів тортів на замовлення, будь-який дизайн; десерти порційно</p>
       <p class="mc-ask"><span>Ціни на торти й десерти часто змінюються, тож уточнюйте їх за телефоном: <a href="tel:+380679255862">+380 67 925 58 62</a></span></p>
       </div>
       <div class="mc-subhead"><h4 class="mc-subtitle">Торти</h4></div>
@@ -853,7 +847,7 @@
     <div class="mc-results" id="menu-results" role="region" aria-label="Результати пошуку в меню" data-i18n-attr="aria-label:menu.resultsLabel" hidden></div>
 
     <div class="mc-foot">
-      <p data-i18n="menu.takeaway">Їжу можна взяти з собою — замовляйте за телефоном.</p>
+      <p data-i18n="menu.takeaway">Їжу можна взяти з собою, замовляйте за телефоном.</p>
       <a class="btn btn--cherry" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>+380 67 925 58 62</span></a>
     </div>
   </div>
@@ -863,23 +857,21 @@
 <section class="chapter chapter--celebrations" id="celebrations" aria-labelledby="ch4-title">
   <div class="scallop scallop--top" aria-hidden="true"></div>
   <header class="chapter-head chapter-head--light" data-reveal>
-    <p class="chapter-num"><span data-i18n="ch4.num">Розділ IV</span></p>
     <h2 class="chapter-title" id="ch4-title" data-split data-i18n="ch4.title">Свята</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-    <p class="chapter-sub" data-i18n="ch4.sub">у якому ми накриваємо на всю рідню — і ще трохи</p>
   </header>
 
   <div class="cel-layout">
     <div class="invitation" data-reveal>
       <div class="inv-inner">
         <p class="inv-kicker" data-i18n="cel.kicker">Запрошення</p>
-        <h3 class="inv-title" data-i18n="cel.title">Ваше свято — у нас удома</h3>
+        <h3 class="inv-title" data-i18n="cel.title">Ваше свято у нас удома</h3>
         <p class="inv-list" data-i18n-html="cel.list">Дні народження · Весілля · Банкети · Фуршети · Дитячі свята · <span lang="en">Candy bar</span></p>
         <svg class="inv-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
         <p class="inv-text" data-i18n="cel.text">Є банкетне, фуршетне й дитяче меню, світла зала, тераса й сад. А торт до нагоди спечемо у власній кондитерській.</p>
         <p class="inv-small" data-i18n="cel.banquet">З банкетного меню: фарширована риба, холодець, свиняча рулька, ростбіф із телятини.</p>
         <a class="btn btn--cherry btn--lg" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="cel.cta">Обговорити свято</span></a>
-        <p class="inv-small inv-small--muted" data-i18n="cel.ctaSub">Подзвоніть — підберемо меню й дату</p>
+        <p class="inv-small inv-small--muted" data-i18n="cel.ctaSub">Подзвоніть, і ми підберемо меню й дату</p>
         <a class="link-arrow inv-note-link inv-menu-link" href="#banquet-menu"><span data-i18n="cel.menuLink">Подивитися банкетне меню</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="link-arrow inv-note-link" href="#booking"><span data-i18n="cel.noteLink">Скласти записку для бронювання</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -893,7 +885,7 @@
         <div class="event-body">
           <p class="event-no">№ 01</p>
           <h3 class="event-title" data-i18n="cel.e1t">Банкети</h3>
-          <p data-i18n="cel.e1">Довгий стіл у світлій залі з люстрами — для ювілеїв і великих родинних застіль.</p>
+          <p data-i18n="cel.e1">Довгий стіл у світлій залі з люстрами для ювілеїв і великих родинних застіль.</p>
         </div>
       </li>
       <li class="event" data-reveal>
@@ -903,7 +895,7 @@
         <div class="event-body">
           <p class="event-no">№ 02</p>
           <h3 class="event-title" data-i18n="cel.e2t">Фуршети</h3>
-          <p data-i18n="cel.e2">Канапе, тарталетки й закуски — просто неба, у саду чи на терасі.</p>
+          <p data-i18n="cel.e2">Канапе, тарталетки й закуски просто неба, у саду чи на терасі.</p>
         </div>
       </li>
       <li class="event" data-reveal>
@@ -933,7 +925,7 @@
         <div class="event-body">
           <p class="event-no">№ 05</p>
           <h3 class="event-title"><span lang="en">Candy bar</span></h3>
-          <p data-i18n="cel.e5">Солодкий стіл на дерев’яних зрізах і моху — його фотографують першим.</p>
+          <p data-i18n="cel.e5">Солодкий стіл на дерев’яних зрізах і моху. Його фотографують першим.</p>
         </div>
       </li>
     </ul>
@@ -944,9 +936,9 @@
         <p class="inv-kicker" data-i18n="banq.kicker">Банкетне меню</p>
         <h3 class="banq-title" data-i18n="banq.title">Стіл на всю рідню</h3>
         <svg class="inv-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-        <p class="banq-sub" data-i18n="banq.sub">Страви замовляються на весь стіл: біля кожної — вихід і ціна.</p>
+        <p class="banq-sub" data-i18n="banq.sub">Страви замовляються на весь стіл, біля кожної вказано вихід і ціну.</p>
       </header>
-      <p class="price-note price-note--banq"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span class="js-price-note" data-i18n="menu.priceNote">Ціни та меню можуть змінюватися — актуальні уточнюйте за телефоном</span></p>
+      <p class="price-note price-note--banq"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span class="js-price-note" data-i18n="menu.priceNote">Ціни та меню можуть змінюватися. Актуальні уточнюйте за телефоном</span></p>
       <div class="banq-tabs-wrap"><div class="banq-tabs" role="tablist" aria-label="Розділи банкетного меню" data-i18n-attr="aria-label:banq.tabs"></div></div>
       <div class="banq-cols"></div>
       <aside class="banq-terms" aria-labelledby="banq-terms-t">
@@ -962,32 +954,30 @@
         <a class="btn btn--cherry btn--lg banq-req" href="#booking"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="banq.cta">Скласти заявку на банкет</span></a>
         <a class="btn btn--ink-outline banq-wa" href="https://wa.me/380679255862" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="wa.btnBanq">Обговорити банкет у WhatsApp</span></a>
         <a class="btn btn--ink-outline banq-tel" href="tel:+380679255862"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="bk.callShort">Подзвонити</span><span class="bk-tel-n">+380 67 925 58 62</span></a>
-        <p class="inv-small inv-small--muted banq-cta-sub" data-i18n="banq.ctaSub">Заявка піде у WhatsApp — адміністратор відповість і узгодить меню та дату.</p>
+        <p class="inv-small inv-small--muted banq-cta-sub" data-i18n="banq.ctaSub">Заявка піде у WhatsApp. Адміністратор відповість і узгодить меню та дату.</p>
       </div>
     </div>
   </div>
-  <p class="note note--cel hand" data-reveal><span data-i18n="cel.note">Скажіть, скільки буде гостей, — і я скажу, скільки буде шарлоток.</span></p>
+  <p class="note note--cel hand" data-reveal><span data-i18n="cel.note">Скажіть, скільки буде гостей, і я скажу, скільки буде шарлоток.</span></p>
   <div class="scallop scallop--bottom" aria-hidden="true"></div>
 </section>
 
 <!-- ======================= РОЗДІЛ V — ДІМ І САД ======================= -->
 <section class="chapter chapter--home" id="home" aria-labelledby="ch5-title">
   <header class="chapter-head" data-reveal>
-    <p class="chapter-num"><span data-i18n="ch5.num">Розділ V</span></p>
     <h2 class="chapter-title" id="ch5-title" data-split data-i18n="ch5.title">Дім і сад</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-    <p class="chapter-sub" data-i18n="ch5.sub">у якому ми показуємо дім, сад і піч — і знайомимо з котами</p>
   </header>
 
   <div class="home-grid">
     <div class="home-copy">
-      <p class="body-l dropcap" data-reveal data-i18n="home.text">Темний дерев’яний дім із білими французькими вікнами, цегляні доріжки, піч просто неба й довгі столи на терасі. Усередині — світла зала в стилі прованс, люстри, лаванда й синьо-біла порцеляна.</p>
+      <p class="body-l dropcap" data-reveal data-i18n="home.text">Темний дерев’яний дім із білими французькими вікнами, цегляні доріжки, піч просто неба й довгі столи на терасі. Усередині світла зала в стилі прованс, люстри, лаванда й синьо-біла порцеляна.</p>
       <ul class="home-facts" data-reveal>
         <li><svg class="ico" aria-hidden="true"><use href="#i-fire"/></svg><span data-i18n="home.f1">Камін, біля якого не хочеться поспішати</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg><span data-i18n="home.f2">Літня тераса й сад</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg><span data-i18n="home.f3">Власна кондитерська</span></li>
       </ul>
-      <p class="stack-help" data-i18n="home.help">Перетягніть листівку вбік або гортайте стрілками. Торкніться — і вона перевернеться.</p>
+      <p class="stack-help" data-i18n="home.help">Перетягніть листівку вбік або гортайте стрілками. Торкніться, і вона перевернеться.</p>
     </div>
 
     <div class="postcards" data-reveal>
@@ -998,7 +988,7 @@
               <img src="assets/img/thumb/house-side.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Дерев’яний будинок кафе з терасою серед зелені" data-i18n-attr="alt:alt.houseSide">
               <figcaption class="pc-title hand" data-i18n="pc.1t">Дім у саду</figcaption>
             </figure>
-            <div class="pc-back"><p class="hand" data-i18n="pc.1">Ось він, наш дім. Темне дерево, білі вікна — і сад, у якому хочеться залишитися до вечора.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
+            <div class="pc-back"><p class="hand" data-i18n="pc.1">Ось він, наш дім. Темне дерево, білі вікна і сад, у якому хочеться залишитися до вечора.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
           </div>
         </li>
         <li class="pc">
@@ -1016,7 +1006,7 @@
               <img src="assets/img/thumb/brick-oven.jpg" width="960" height="802" loading="lazy" decoding="async" alt="Цегляна піч із високим комином на сонячному подвір’ї" data-i18n-attr="alt:alt.oven">
               <figcaption class="pc-title hand" data-i18n="pc.3t">Піч</figcaption>
             </figure>
-            <div class="pc-back"><p class="hand" data-i18n="pc.3">Цегляна піч із високим комином — серце нашого подвір’я.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
+            <div class="pc-back"><p class="hand" data-i18n="pc.3">Цегляна піч із високим комином, серце нашого подвір’я.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
           </div>
         </li>
         <li class="pc">
@@ -1025,7 +1015,7 @@
               <img src="assets/img/thumb/hall-long.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Світла зала з довгим столом і білими стільцями" data-i18n-attr="alt:alt.hallLong">
               <figcaption class="pc-title hand" data-i18n="pc.4t">Зала</figcaption>
             </figure>
-            <div class="pc-back"><p class="hand" data-i18n="pc.4">Білі стільці, білі фіранки, лаванда на столах. Прованс — тільки з одеським акцентом.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
+            <div class="pc-back"><p class="hand" data-i18n="pc.4">Білі стільці, білі фіранки, лаванда на столах. Прованс, тільки з одеським акцентом.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
           </div>
         </li>
         <li class="pc">
@@ -1061,7 +1051,7 @@
               <img src="assets/img/thumb/blue-jug.jpg" width="1068" height="1600" loading="lazy" decoding="async" alt="Синьо-білий порцеляновий глечик із ялиновою гілкою" data-i18n-attr="alt:alt.jug">
               <figcaption class="pc-title hand" data-i18n="pc.8t">Порцеляна</figcaption>
             </figure>
-            <div class="pc-back"><p class="hand" data-i18n="pc.8">Синьо-біла порцеляна й гілочка ялини — ось який він, наш затишок.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
+            <div class="pc-back"><p class="hand" data-i18n="pc.8">Синьо-біла порцеляна й гілочка ялини. Ось який він, наш затишок.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
           </div>
         </li>
         <li class="pc">
@@ -1079,7 +1069,7 @@
               <img src="assets/img/thumb/hall-winter.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Зала кафе з ялиновою гілкою в інеї" data-i18n-attr="alt:alt.winter">
               <figcaption class="pc-title hand" data-i18n="pc.10t">Узимку</figcaption>
             </figure>
-            <div class="pc-back"><p class="hand" data-i18n="pc.10">Узимку — ялинові гілки в інеї й тепло всередині.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
+            <div class="pc-back"><p class="hand" data-i18n="pc.10">Узимку ялинові гілки в інеї й тепло всередині.</p><span class="pc-stamp" aria-hidden="true"></span><span class="pc-lines" aria-hidden="true"></span></div>
           </div>
         </li>
       </ul>
@@ -1100,7 +1090,7 @@
           <span class="medal ph" data-photo><img src="assets/img/thumb/cat-oven.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Кіт сидить біля цегляної печі на заході сонця" data-i18n-attr="alt:alt.catOven"></span>
           <span class="purr" aria-hidden="true">Мур!</span>
         </button>
-        <figcaption><strong data-i18n="cats.c1t">Посада: головний дегустатор.</strong> <span data-i18n="cats.c1">Графік роботи — коли заманеться.</span></figcaption>
+        <figcaption><strong data-i18n="cats.c1t">Посада: головний дегустатор.</strong> <span data-i18n="cats.c1">Графік роботи: коли заманеться.</span></figcaption>
       </figure>
       <figure class="cat-card" data-reveal>
         <button class="cat-medal" type="button" aria-label="Погладити кішку" data-i18n-attr="aria-label:cats.pet2">
@@ -1117,10 +1107,8 @@
 <!-- ======================= РОЗДІЛ VI — ВІДГУКИ ======================= -->
 <section class="chapter chapter--reviews" id="reviews" aria-labelledby="ch6-title">
   <header class="chapter-head chapter-head--light" data-reveal>
-    <p class="chapter-num"><span data-i18n="ch6.num">Розділ VI</span></p>
     <h2 class="chapter-title" id="ch6-title" data-split data-i18n="ch6.title">Гості про нас</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-    <p class="chapter-sub" data-i18n="ch6.sub">у якому говорять інші, а ми скромно мовчимо</p>
   </header>
 
   <div class="rev-grid">
@@ -1133,19 +1121,6 @@
       <p class="rating-cap"><span class="sr-only" data-i18n="rev.sr">Рейтинг 4,6</span> <span data-i18n="rev.of">з 5 у Google</span> · <strong data-i18n="rev.count">200+ відгуків</strong></p>
       <a class="btn btn--cream" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D0%B0%D1%84%D0%B5+%D0%A8%D0%B0%D1%80%D0%BB%D0%BE%D1%82%D0%BA%D0%B0+%D0%90%D0%B2%D0%B0%D0%BD%D0%B3%D0%B0%D1%80%D0%B4" target="_blank" rel="noopener"><span data-i18n="rev.link">Читати відгуки в Google</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-ne"/></svg></a>
       <p class="note note--rev hand"><span data-i18n="rev.note">Я не хвалюся. Це вони самі!</span><svg class="note-arrow" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><path class="draw" pathLength="1" d="M100 80C70 70 40 50 26 14"/><path class="draw" pathLength="1" d="M26 14l-3 14M26 14l11 9"/></svg></p>
-    </div>
-
-    <div class="praise" data-reveal>
-      <h3 class="praise-title" data-i18n="rev.title">Найчастіше гості хвалять</h3>
-      <ul class="praise-list">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-fire"/></svg><span data-i18n="rev.p1">Домашній затишок і камін</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg><span data-i18n="rev.p2">Тут ніхто нікого не квапить</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-smile"/></svg><span data-i18n="rev.p3">Привітний і швидкий персонал</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-plate"/></svg><span data-i18n="rev.p4">Піцу, рибу (зокрема фаршировану), салати й карбонару</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg><span data-i18n="rev.p5">Торти й шарлотку</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg><span data-i18n="rev.p6">Як тут святкують: дні народження, банкети, весілля й дитячі свята</span></li>
-      </ul>
-      <p class="praise-disclaimer" data-i18n="rev.disclaimer">Це наш короткий переказ відгуків, а не цитати.</p>
     </div>
   </div>
 </section>
@@ -1163,8 +1138,8 @@
     <div class="insta-head" data-reveal>
       <p class="eyebrow" data-i18n="insta.kicker">Щоденник у фотографіях</p>
       <h2 class="insta-title" id="insta-title"><a href="https://www.instagram.com/sharlotka_cafe_avangard/" target="_blank" rel="noopener">@sharlotka_cafe_avangard</a></h2>
-      <p class="body-m" data-i18n="insta.text">Свіжі торти, свята, сад і трохи котів — дивіться в нашому Instagram.</p>
-      <ul class="highlights" aria-label="Добірки в Instagram" data-i18n-attr="aria-label:insta.hlLabel">
+      <p class="body-m" data-i18n="insta.text">Свіжі торти, свята, сад і трохи котів. Дивіться в нашому Instagram.</p>
+      <ul class="highlights" hidden aria-label="Добірки в Instagram" data-i18n-attr="aria-label:insta.hlLabel">
         <li><span class="hl-ring"><img src="assets/img/thumb/naked-cake.jpg" width="1277" height="1600" loading="lazy" decoding="async" alt=""></span><span data-i18n="insta.h1">Торти</span></li>
         <li><span class="hl-ring"><img src="assets/img/thumb/cookies.jpg" width="1280" height="854" loading="lazy" decoding="async" alt=""></span><span data-i18n="insta.h2">Дитячі мрії</span></li>
         <li><span class="hl-ring"><img src="assets/img/thumb/candy-bar.jpg" width="1280" height="853" loading="lazy" decoding="async" alt=""></span><span lang="en">Candy bar</span></li>
@@ -1188,10 +1163,8 @@
 <!-- ======================= РОЗДІЛ VII — КОНТАКТИ ======================= -->
 <section class="chapter chapter--contacts" id="contacts" aria-labelledby="ch7-title">
   <header class="chapter-head" data-reveal>
-    <p class="chapter-num"><span data-i18n="ch7.num">Розділ VII</span></p>
     <h2 class="chapter-title" id="ch7-title" data-split data-i18n="ch7.title">Як нас знайти</h2>
     <svg class="chapter-orn" aria-hidden="true"><use href="#orn-divider"/></svg>
-    <p class="chapter-sub" data-i18n="ch7.sub">у якому все просто: Фруктова, 8</p>
   </header>
 
   <div class="contact-grid">
@@ -1240,7 +1213,7 @@
         <button class="btn btn--ghost js-copy" type="button" data-copy="вул. Фруктова, 8, смт Авангард, Одеська обл., 67806" data-i18n-attr="data-copy:ct.address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="ct.copy">Скопіювати адресу</span></button>
       </div>
       <ul class="services">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n-html="ct.s1">Бронювання столиків — за телефоном або в <a href="https://wa.me/380679255862" target="_blank" rel="noopener">WhatsApp</a></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n-html="ct.s1">Бронювання столиків за телефоном або в <a href="https://wa.me/380679255862" target="_blank" rel="noopener">WhatsApp</a></span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span data-i18n="ct.s2">Їжа з собою</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg><span data-i18n="ct.s3">Літня тераса й сад</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span data-i18n="ct.s4">Є вегетаріанські страви</span></li>
@@ -1397,7 +1370,7 @@
         <use class="brand-frame" href="#logo-frame"/>
         <use class="brand-text" href="#logo-text"/>
       </svg>
-      <p class="footer-end hand"><span data-i18n="footer.end">Кінець першого тому.</span> <span data-i18n="footer.end2">Продовження — за столом.</span></p>
+      <p class="footer-end hand"><span data-i18n="footer.end">Кінець першого тому.</span> <span data-i18n="footer.end2">Продовження за столом.</span></p>
 
       <!-- Пасхалка «З’їж шарлотку»: власний малюнок пирога на синьо-білій тарілці (з JavaScript) -->
       <div class="pie" id="pie" hidden>
@@ -1428,7 +1401,7 @@
         </button>
         <p class="pie-status" id="pie-status" role="status" aria-live="polite"></p>
         <div class="pie-end" hidden>
-          <a class="link-arrow pie-more" href="#contacts"><span data-i18n="pie.more">Решта — на Фруктовій, 8</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow pie-more" href="#contacts"><span data-i18n="pie.more">Решта на Фруктовій, 8</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <button class="btn btn--cream btn--sm pie-reset" type="button"><span data-i18n="pie.reset">Спекти ще одну</span></button>
         </div>
       </div>

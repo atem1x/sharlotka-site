@@ -1068,7 +1068,6 @@ html.js .stack-help { display: block; }
    ===================================================================== */
 .chapter--reviews { background: var(--night) var(--grain); background-size: 260px; color: var(--cream-on-dark); }
 .rev-grid { max-width: 1180px; margin: 0 auto; display: grid; gap: 64px; align-items: center; }
-@media (min-width: 1000px) { .rev-grid { grid-template-columns: 5fr 7fr; } }
 .rating { position: relative; display: grid; justify-items: center; text-align: center; gap: 14px; }
 .rating-num { font: italic 800 clamp(7rem, 17vw, 13.5rem)/.82 var(--f-display); letter-spacing: -.04em; color: var(--gold); }
 .rating-stars { position: relative; display: inline-flex; font-size: clamp(26px, 3vw, 34px); margin-top: 18px; }
